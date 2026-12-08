@@ -1,0 +1,14 @@
+Reorganize project structure with PRDs, specs, and AI documentation
+
+Reorganize docs/ into logical subfolders:
+- Move architecture docs to docs/architecture/ (symlinked at docs/ root for backward compatibility)
+- Create docs/prd/ with 11 Product Requirements Documents (PRD-00 overview through PRD-11 analytics)
+- Create docs/specs/ with technical specifications (data schema, contracts, pipeline)
+- Create docs/prd/ for each track: infrastructure, data pipeline, topic intelligence, script generation, audio pipeline, render pipeline, thumbnail factory, compliance policy, orchestration, publishing, analytics
+
+Add AI-friendly documentation:
+- CLAUDE.md — Claude-specific context with commands, rules, folder architecture, blocked items
+- PROJECT_STRUCTURE.md — Complete folder architecture reference for any AI model/developer
+- Update task.md with documentation structure section
+
+All 256 tests pass, all 18 doc checks pass, consistency OK.

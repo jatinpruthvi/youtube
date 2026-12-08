@@ -107,3 +107,35 @@ See `blocker.md` for the full dependency matrix and sandbox limitations (Python 
 | `blocker.md` | Full blocker / dependency matrix |
 | `task.md` | This file — project task summary |
 | `tracker/items.json` | Source of truth for 69 tracker items |
+| `CLAUDE.md` | Claude-specific AI context |
+| `PROJECT_STRUCTURE.md` | Folder architecture reference |
+| `docs/prd/` | Product Requirements Documents (PRD-00 to PRD-11) |
+| `docs/specs/` | Technical specifications (data schema, contracts, pipeline) |
+| `docs/architecture/` | Architecture & design documents (symlinked at docs/ root) |
+
+## Documentation Structure
+
+```
+docs/
+├── prd/              # Product Requirements (11 PRDs, PRD-00 to PRD-11)
+├── specs/            # Technical specs (data schema, contracts, pipeline)
+├── architecture/     # Architecture & design docs (9 files)
+│   ├── ARCHITECTURE.md        # System architecture blueprint
+│   ├── SYSTEM_DESIGN.md       # Design decisions & rejected alternatives
+│   ├── BASELINE.md            # Baseline register
+│   ├── DECISIONS.md           # Decision record D-01…D-22
+│   ├── DECISION_AUDIT.md      # Per-decision audit
+│   ├── ARCHITECTURE_AUDIT.md  # Architecture audit findings
+│   ├── ARCHITECTURE_FREEZE.md # Architecture freeze v1.0
+│   ├── ARCHITECTURE_IMPROVEMENTS.md  # 20 improvements
+│   └── PRE_FREEZE_GATE.md     # Pre-freeze gate G1–G7
+├── ARCHITECTURE.md     → architecture/ARCHITECTURE.md (symlink)
+├── SYSTEM_DESIGN.md    → architecture/SYSTEM_DESIGN.md (symlink)
+├── DECISIONS.md        → architecture/DECISIONS.md (symlink)
+├── COST_REVIEW.md      # Deployment ledger of record (R23)
+├── EARNINGS_MODEL.md   # Revenue identity & month-by-month ladder
+├── COST_OPTIMIZATION.md # 20 cost reductions
+├── ...                 # Other docs at root level
+└── TRACKER.md          # Generated from tracker/items.json
+```
+
