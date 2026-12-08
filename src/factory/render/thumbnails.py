@@ -60,7 +60,7 @@ def _variant_stripe(variant: str) -> tuple[int, int, int]:
         "map_contrast": (34, 211, 238),      # cyan
         "flag_showdown": (167, 139, 250),     # violet
         "outlier_spike": (239, 68, 68),       # red
-    }[variant]
+    }.get(variant, (128, 128, 128))  # gray for unknown / contact-sheet fallbacks
 
 
 def _chromium_available() -> bool:
@@ -270,31 +270,6 @@ def contrast_report(pairs: list[tuple[str, str, str]]) -> list[dict]:
             {"label": label, "fg": fg, "bg": bg, "ratio": round(ratio, 2), "pass": ok}
         )
     return results
-
-
-def _composite_rows(
-    panels: list[list[tuple[int, int, int]]],
-    panel_w: int,
-    panel_h: int,
-    cols: int,
-    gap: int = 4,
-) -> list[list[tuple[int, int, int]]]:
-    """Arrange square panels into a grid of rows, padding short rows."""
-    rows_per_panel = panel_h
-    total_rows = panel_h
-    grid_rows: list[list[tuple[int, int, int]]] = []
-    for y in range(total_rows):
-        row: list[tuple[int, int, int]] = []
-        for c in range(cols):
-            if c > 0:
-                row.extend([(20, 20, 30)] * gap)  # dark gap between panels
-            panel = panels[c] if c < len(panels) else None
-            if panel is not None:
-                row.extend(panel[y])
-            else:
-                row.extend([(20, 20, 30)] * panel_w)
-        grid_rows.append(row)
-    return grid_rows
 
 
 class ThumbnailFactory:

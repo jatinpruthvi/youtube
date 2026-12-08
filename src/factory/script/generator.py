@@ -13,17 +13,14 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Protocol
+from typing import Protocol
 
 import yaml
 
 from factory.contracts.script import SceneGraph
 from factory.contracts.topic import TopicBrief
-from factory.data.topics import DEFAULT_CLUSTERS
-
-
 class LLMClient(Protocol):
     """Injectable LLM client. Tests supply a mock; production uses the API."""
 
