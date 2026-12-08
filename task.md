@@ -5,8 +5,8 @@ Single source of truth for what has been built, what is blocked, and what remain
 ## Current state
 
 - **Branch:** `arena/a8f36015-youtube` (branched from `main` @ `2458d30`)
-- **Latest commit:** `d60fdec` Code review cleanup
-- **Tests:** 247 pass (`PYTHONPATH=src .venv/bin/python -m pytest`)
+- **Latest commit:** `a9be073` Add blocker.md and task.md project tracking files
+- **Tests:** all pass (`PYTHONPATH=src .venv/bin/python -m pytest`, 256 test functions)
 - **Doc checks:** ALL PASS (18 checks via `scripts/check_docs.py`)
 - **Consistency:** OK (`scripts/check_consistency.py`, 69 items / 186.5h)
 - **Working tree:** clean
@@ -15,6 +15,10 @@ Single source of truth for what has been built, what is blocked, and what remain
 
 ### Data layer (DAT-01 … DAT-09)
 11-table warehouse schema, World Bank / FRED / OECD / secondary connectors with cassette harness, normalizer, statistical analyzer, MCP server (4 tools: get_indicator, rank_countries, get_series, search_datasets), topic scoring, YouTube miner, demand gate.
+
+### Infrastructure (INF-03, INF-05, INF-06, INF-07, INF-08)
+Python project skeleton (pyproject.toml, .env template, logging), provider spend/operating-cost telemetry, typed contract package with schema versions and golden fixtures, content-addressed artifact store with restore/backup smoke tests, cost reservation and hard caps before GPU/paid-model calls. (These are code-complete; external acceptance blockers remain for INF-01/04.)
+
 
 ### Scripting layer (SCR-01 … SCR-04)
 - SCR-01 SceneGraph contract with `sfx_cues`
@@ -92,11 +96,14 @@ See `blocker.md` for the full dependency matrix and sandbox limitations (Python 
 | `config/prompts/documentary_script.json` | Versioned v1 prompt template |
 | `config/style_guide.yaml` | 1440p60 style guide (REN-01) |
 | `assets/licenses.json` | Commercial license manifest for all asset packs |
+| `tests/test_script_generator.py` | SCR-02 tests (generation, cache, cost, fallback, fact-audit integration) |
 | `tests/test_retention_linter.py` | SCR-04 tests |
 | `tests/test_thumbnails.py` | THM-01/02 tests |
 | `tests/test_policy_gate.py` | CMP-02 tests |
 | `tests/test_fact_auditor.py` | SCR-03 tests |
 | `tests/test_audio_assets.py` | AUD-04 tests |
 | `tests/test_ren01.py` | REN-01 tests |
+| `tests/test_contracts.py` | INF-06 contract fixture tests (11 boundary contracts) |
 | `blocker.md` | Full blocker / dependency matrix |
+| `task.md` | This file — project task summary |
 | `tracker/items.json` | Source of truth for 69 tracker items |
