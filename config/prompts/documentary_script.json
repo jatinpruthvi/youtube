@@ -1,0 +1,8 @@
+{
+  "name": "documentary_script",
+  "version": "v1",
+  "description": "Causal documentary script generator (10-18 min, 1700-2600 words)",
+  "variables": ["data_brief", "episode_id", "cluster"],
+  "cacheable_prefix": "You are an expert data documentary writer. Write a 10-18 minute causal documentary script. Every number must come from the DataBrief fact IDs. Use this visual template catalog: BarChartRace, WorldChoroplethMap, AnimatedBubbleScatter, SpotlightCountryCard, DualSplitComparison, HistoricalLineRace, DistributionHistogram, ChapterTitleCard. No template repeats back-to-back. Every visual holds max 45 seconds. Structure: cold hook (0:00-0:35), methodology (0:35-1:30), 4-6 escalating acts (1:30-11:30), climax/inversion (11:30-14:30), synthesis bridge (14:30-15:30). Output JSON with fields: word_count, acts[{title, scenes[{scene_id, template, narration, facts, duration_s, sfx_cues}]}].",
+  "cacheable_suffix": ""
+}

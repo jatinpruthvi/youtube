@@ -167,12 +167,16 @@ ck.ck("111 is 1.8x the assumed 61", abs(111.1 / 61 - 1.82) < 0.02, f"{111.1/61:.
 for s_ in ("42,857", "1,429", "3,333", "v ≈ 111", "1.8x"):
     ck.ck(f"register states {s_}", s_ in DOC, s_)
 
-review_lo, review_hi = 33 * 2 / 33, 33 * 4 / 33
-build_per_day = 170.5 / 45
-ck.ck("sustained load is 5.8-7.8h per day",
-      abs(build_per_day + review_lo - 5.8) < 0.05 and abs(build_per_day + review_hi - 7.8) < 0.05,
-      f"{build_per_day + review_lo:.1f}-{build_per_day + review_hi:.1f}")
-ck.ck("register states 5.8-7.8", "5.8–7.8" in DOC and "170.5h" in DOC, "labour line missing")
+BUILD = sum(float(i["effort_hours"]) for i in ITEMS)
+labour_lo, labour_hi = BUILD + 30 * 2, BUILD + 30 * 4
+ck.ck("30 episodes cost 246.5-306.5h", abs(labour_lo - 246.5) < 0.01 and abs(labour_hi - 306.5) < 0.01,
+      f"{labour_lo:g}-{labour_hi:g}")
+ck.ck("the retired 45-day window implies 5.5-6.8h per day",
+      abs(labour_lo / 45 - 5.48) < 0.02 and abs(labour_hi / 45 - 6.81) < 0.02,
+      f"{labour_lo/45:.2f}-{labour_hi/45:.2f}")
+ck.ck("register states the retired window honestly",
+      "5.5–6.8h per day" in DOC and "retired** 45-day window" in DOC, "labour line missing")
+ck.ck("register states the live totals", f"{labour_lo:g}–{labour_hi:g}h" in DOC, "total missing")
 
 for share, rpm_eff, lib in ((0.20, 8.40, 2287), (0.40, 6.30, 3050)):
     eff = RPM_AD * (1 - share)
@@ -205,7 +209,7 @@ ck.ck("R15's instrument admits the API gap",
 ck.ck("R18 is a restore drill, not a second channel",
       "recovery drill" in DOC and "INF-04" in DOC, "R18 unchanged")
 
-BUILD, PER_EP = 170.5, (2, 4)
+PER_EP = (2, 4)
 ck.ck("launch plan is capacity-led, not a fixed 30-in-30 promise",
       "capacity-led" in SPRINT.lower() and "30-in-30" not in SPRINT.lower(), "launch plan remains fixed")
 ck.ck("capacity is derived from measured build and review constraints",
@@ -283,7 +287,7 @@ ck.ck("round-4 self-audit section exists", "## 9. Round 4" in DOC, "section 9 mi
 ck.ck("it records twelve defects", "**twelve defects in the rules" in DOC, "defect count missing")
 ck.ck("it separates what passed from what failed", "survived the same audit" in DOC, "no pass list")
 ck.ck("section 8 cross-references the 1.82% correction", "1.82%** subscribe rate" in DOC, "cross-ref missing")
-ck.ck("DECISIONS records eighteen decisions", "eighteen decisions" in DECISIONS and "## D-18" in DECISIONS, "D-18 missing")
+ck.ck("DECISIONS records twenty-two decisions", "twenty-two decisions" in DECISIONS and "## D-22" in DECISIONS, "D-22 missing")
 ck.ck("D-18 names both behavioural corrections",
       "1.82%" in DECISIONS and "20/month" in DECISIONS, "D-18 silent on R13/R14")
 ck.ck("no doc still promises 33 days to 30 episodes",

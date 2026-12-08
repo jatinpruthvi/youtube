@@ -1,0 +1,38 @@
+name: contracts
+
+# INF-06: the eleven boundary models and their golden fixtures. This job exists
+# because the fixture check is the only thing that stops a contract drifting from
+# SYSTEM_DESIGN.md §4 — the document test compares the registry to the spec text.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: boundary contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Fixtures are regenerable and current
+        run: |
+          python scripts/gen_contract_fixtures.py
+          git diff --exit-code tests/fixtures/contracts
+
+      - name: Test
+        run: python -m pytest

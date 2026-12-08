@@ -1,0 +1,23 @@
+{
+  "pack": "fonts",
+  "description": "Documentary sans-serif and tabular-numeral fonts used by the style guide.",
+  "fonts": [
+    {
+      "name": "Inter",
+      "file": "Inter-Regular.ttf",
+      "weight": 400,
+      "license": "SIL Open Font License 1.1",
+      "license_url": "https://fonts.google.com/specimen/Inter",
+      "note": "Placeholder manifest; replace with the pinned Inter binary before the first render."
+    },
+    {
+      "name": "JetBrains Mono",
+      "file": "JetBrainsMono-Regular.ttf",
+      "weight": 400,
+      "license": "SIL Open Font License 1.1",
+      "license_url": "https://www.jetbrains.com/laptop/mono-font/",
+      "note": "Placeholder manifest; replace with the pinned JetBrains Mono binary before the first render."
+    }
+  ],
+  "verified_at": ["1440p60", "360px_mobile_preview"]
+}

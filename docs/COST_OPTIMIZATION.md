@@ -1,5 +1,7 @@
 # Cost Optimization — AI and Automation Plan
 
+> **Status: superseded on money.** This document is retained for its **measurement model** (§1) and its acceptance-limit discipline. Its dollar figures predate `D-13` (metered GPU), the storage tiers and every lever in [`COST_REVIEW.md`](COST_REVIEW.md), which is now the **ledger of record** (`R23`, `D-20`). Read the $100 below as the envelope, not as a forecast or a line-item total.
+>
 > **Purpose:** Define how to reduce project and operating cost without weakening the $1,500–$2,000/day profit goal,
 > factual grounding, or publish quality. Cost optimization is evidence-driven: every saving names the automation, the
 > metric, the acceptance limit, and the rollback condition.

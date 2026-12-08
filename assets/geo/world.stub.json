@@ -1,0 +1,19 @@
+{
+  "type": "FeatureCollection",
+  "name": "Natural Earth stub (REN-01 placeholder)",
+  "source": "Natural Earth 1:50m cultural vectors (public domain)",
+  "source_url": "https://www.naturalearthdata.com/",
+  "note": "Placeholder stub containing USA and IND only; replace with the full 1:50m GeoJSON before the first choropleth render.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"iso3": "USA", "name": "United States", "region": "Americas"},
+      "geometry": {"type": "Polygon", "coordinates": [[[-125, 25], [-66, 25], [-66, 49], [-125, 49], [-125, 25]]]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"iso3": "IND", "name": "India", "region": "Asia"},
+      "geometry": {"type": "Polygon", "coordinates": [[[68, 7], [98, 7], [98, 37], [68, 37], [68, 7]]]}
+    }
+  ]
+}

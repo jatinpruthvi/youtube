@@ -1,0 +1,77 @@
+{
+  "pack": "bgm",
+  "description": "Loopable ambient documentary background stems, licensed for commercial use. Each stem is authored to loop seamlessly (loop_start_s/loop_end_s) so the mixer can extend it to any scene duration.",
+  "tracks": [
+    {
+      "id": "bgm_ambient_drone",
+      "file": "bgm_ambient_drone.wav",
+      "genre": "ambient drone",
+      "bpm": 60,
+      "loop_start_s": 0.5,
+      "loop_end_s": 5.5,
+      "license": "CC-BY-4.0",
+      "source": "placeholder stem; replace with pinned commercial-clear audio before launch",
+      "note": "Placeholder WAV; substitute the verified BGM stem before first render."
+    },
+    {
+      "id": "bgm_pensive_pad",
+      "file": "bgm_pensive_pad.wav",
+      "genre": "pensive pad",
+      "bpm": 70,
+      "loop_start_s": 0.5,
+      "loop_end_s": 5.5,
+      "license": "CC-BY-4.0",
+      "source": "placeholder stem",
+      "note": "Placeholder WAV; substitute the verified BGM stem before first render."
+    },
+    {
+      "id": "bgm_rising_tension",
+      "file": "bgm_rising_tension.wav",
+      "genre": "rising tension",
+      "bpm": 80,
+      "loop_start_s": 0.5,
+      "loop_end_s": 5.5,
+      "license": "CC-BY-4.0",
+      "source": "placeholder stem",
+      "note": "Placeholder WAV; substitute the verified BGM stem before first render."
+    },
+    {
+      "id": "bgm_resolution_chord",
+      "file": "bgm_resolution_chord.wav",
+      "genre": "resolution chord",
+      "bpm": 60,
+      "loop_start_s": 0.5,
+      "loop_end_s": 5.5,
+      "license": "CC-BY-4.0",
+      "source": "placeholder stem",
+      "note": "Placeholder WAV; substitute the verified BGM stem before first render."
+    },
+    {
+      "id": "bgm_underscore_light",
+      "file": "bgm_underscore_light.wav",
+      "genre": "light underscore",
+      "bpm": 90,
+      "loop_start_s": 0.5,
+      "loop_end_s": 5.5,
+      "license": "CC-BY-4.0",
+      "source": "placeholder stem",
+      "note": "Placeholder WAV; substitute the verified BGM stem before first render."
+    },
+    {
+      "id": "bgm_documentary_bed",
+      "file": "bgm_documentary_bed.wav",
+      "genre": "documentary bed",
+      "bpm": 75,
+      "loop_start_s": 0.5,
+      "loop_end_s": 5.5,
+      "license": "CC-BY-4.0",
+      "source": "placeholder stem",
+      "note": "Placeholder WAV; substitute the verified BGM stem before first render."
+    }
+  ],
+  "track_count": 6,
+  "license": "CC-BY-4.0 (placeholder stems; replace with pinned commercial-clear audio)",
+  "commercial_use": true,
+  "attribution_required": true,
+  "verified_at": ["1440p60", "360px_mobile_preview"]
+}

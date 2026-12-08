@@ -1,0 +1,18 @@
+{
+  "cluster": "salary-take-home",
+  "components": {
+    "angle_novelty": 0.55,
+    "niche_cpm": 0.8,
+    "search_demand": 0.72
+  },
+  "episode_id": "fixture-ep01",
+  "evidence": {
+    "measured_at": "2026-11-20",
+    "metric": "views_per_day",
+    "source": "competitor outlier sample, 2026-11",
+    "value": 1840.0
+  },
+  "query": "average salary switzerland take home 2026",
+  "score": 99.0,
+  "slate_position": 1
+}

@@ -118,13 +118,13 @@
       "track": "T01",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 1.5,
       "title": "Initialize Python project skeleton, pyproject.toml, .env secrets template, and logging config",
       "dependencies": [
         "INF-02"
       ],
-      "acceptance_criteria": "Virtual environment builds cleanly; structured JSON logging writes to logs/ with secrets loaded strictly from .env."
+      "acceptance_criteria": "Virtual environment builds cleanly; structured JSON logging writes to logs/ with secrets loaded strictly from .env. Typed settings load at startup and fail loudly, naming the variable, when one is missing or malformed; a test proves the failure path. The OAuth client's consent screen is published (status `In production`, or the console's `Personal` user type), and a startup assertion fails if the token exchange returns `refresh_token_expires_in` — a `Testing`-status client issues a refresh token that expires in 7 days (`PRE_FREEZE_GATE.md` G1). A daily canary refreshes the token and marks the credential DEGRADED with one alert on `invalid_grant`; no code path re-consents automatically (`D-22`, `R25`, `OAUTH_DESIGN.md` §5)."
     },
     {
       "id": "INF-04",
@@ -144,7 +144,7 @@
       "track": "T01",
       "phase": "P1_SPRINT_DAYS_8_30",
       "priority": "P1",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 1,
       "title": "Set up provider spend and total operating-cost telemetry",
       "dependencies": [
@@ -157,7 +157,7 @@
       "track": "T02",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 2.5,
       "title": "Design SQLite warehouse schema (data/schema.sql: dim_countries, fact_observations, episode_snapshots, rss_items, videos, ats_snapshots, hijack_attempts, hijack_results)",
       "dependencies": [
@@ -170,7 +170,7 @@
       "track": "T02",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 3,
       "title": "Build World Bank API v2 connector with pagination, retry backoff, and indicator caching",
       "dependencies": [
@@ -183,7 +183,7 @@
       "track": "T02",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 2.5,
       "title": "Build FRED API connector for US/global macro, CPI, wages, housing, and interest rates",
       "dependencies": [
@@ -196,7 +196,7 @@
       "track": "T02",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 3,
       "title": "Build OECD SDMX API connector for Tier-1 average wages, tax wedge, and hours worked",
       "dependencies": [
@@ -209,7 +209,7 @@
       "track": "T02",
       "phase": "P1_SPRINT_DAYS_8_30",
       "priority": "P1",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 2.5,
       "title": "Build DBnomics, UN Data, IMF and Our World in Data (OWID) secondary connectors",
       "dependencies": [
@@ -222,7 +222,7 @@
       "track": "T02",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 3,
       "title": "Build Data Normalizer (ISO-3 reconciliation, PPP vs Nominal tagging, missing-year handling)",
       "dependencies": [
@@ -237,7 +237,7 @@
       "track": "T02",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 3.5,
       "title": "Build Deterministic Statistical Analyzer & DataBrief JSON + Fact-ID Ledger generator",
       "dependencies": [
@@ -250,7 +250,7 @@
       "track": "T02",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 3,
       "title": "Build FastMCP data-grounding server (get_indicator, rank_countries, get_series, search_datasets)",
       "dependencies": [
@@ -263,7 +263,7 @@
       "track": "T02",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 2,
       "title": "Build the record/replay HTTP fixture harness so every connector test runs offline",
       "dependencies": [
@@ -276,7 +276,7 @@
       "track": "T03",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 2,
       "title": "Create the editorial queue and seed a concentrated launch slate from real API indicators",
       "dependencies": [
@@ -289,7 +289,7 @@
       "track": "T03",
       "phase": "P1_SPRINT_DAYS_8_30",
       "priority": "P1",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 3,
       "title": "Build YouTube Autocomplete & Outlier Competitor Video Miner",
       "dependencies": [
@@ -302,7 +302,7 @@
       "track": "T03",
       "phase": "P1_SPRINT_DAYS_8_30",
       "priority": "P1",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 2,
       "title": "Implement the evidence-based topic scorer",
       "dependencies": [
@@ -315,7 +315,7 @@
       "track": "T03",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 2,
       "title": "Build the pre-production demand gate: stale-result test and query-volume rubric recorded per episode",
       "dependencies": [
@@ -328,7 +328,7 @@
       "track": "T04",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 3,
       "title": "Define Pydantic SceneGraph JSON Schema (acts, scenes, visual templates, data bindings, SFX cues)",
       "dependencies": [
@@ -341,7 +341,7 @@
       "track": "T04",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 4,
       "title": "Engineer versioned front-tier-model prompts with prompt caching and a registry fallback",
       "dependencies": [
@@ -354,7 +354,7 @@
       "track": "T04",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 3,
       "title": "Build Zero-Hallucination Automated Fact-Audit Gate & targeted auto-repair loop",
       "dependencies": [
@@ -367,7 +367,7 @@
       "track": "T04",
       "phase": "P1_SPRINT_DAYS_8_30",
       "priority": "P1",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 2,
       "title": "Add Retention Pacing Linter (0-35s hook, open loops, pattern interrupts every <=55s, end-screen bridge)",
       "dependencies": [
@@ -419,7 +419,7 @@
       "track": "T05",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 2,
       "title": "Curate royalty-free ambient documentary BGM stems & micro-SFX library with license manifest",
       "dependencies": [
@@ -459,7 +459,7 @@
       "track": "T06",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 3,
       "title": "Establish the resolution-independent documentary visual design system",
       "dependencies": [
@@ -608,7 +608,7 @@
       "track": "T07",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 3,
       "title": "Build Playwright HTML/SVG -> 1920x1080 PNG Thumbnail Factory (3 distinct CTR templates)",
       "dependencies": [
@@ -621,7 +621,7 @@
       "track": "T07",
       "phase": "P1_SPRINT_DAYS_8_30",
       "priority": "P1",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 1.5,
       "title": "Add Mobile-Scale Legibility Preview (168x94px grid) & Contrast Ratio Checker",
       "dependencies": [
@@ -667,7 +667,7 @@
       "dependencies": [
         "QAG-02"
       ],
-      "acceptance_criteria": "Uploads a launch-preset master privately or as scheduled with chapter timestamps and custom thumbnail; retry, quota, duplicate, and partial-upload behavior are covered by fixtures."
+      "acceptance_criteria": "Uploads a launch-preset master privately or as scheduled with chapter timestamps and custom thumbnail; retry, quota, duplicate, and partial-upload behavior are covered by fixtures. The publisher budgets quota per episode — 3,050 general units (7 caption tracks at 400, 3 thumbnail sets at 50, a playlist add and a localized update at 50 each) against the 10,000/day bucket — keys the quota day on midnight Pacific rather than UTC, and treats 403 `quotaExceeded` as a stop signal, never a retry (`R24`). On a 401 the publisher refreshes once and retries once, then quarantines the episode (`ORC-03`) — it never loops."
     },
     {
       "id": "PUB-02",
@@ -770,7 +770,7 @@
       "track": "T11",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 1.5,
       "title": "Implement Anti-Demonetization Policy Checklist & Citation/License Audit Manifest",
       "dependencies": [
@@ -901,6 +901,100 @@
         "THM-01"
       ],
       "acceptance_criteria": "For every video with >=1,000 impressions in the trailing 28 days and CTR below the channel median, two new thumbnails and one query-shaped title variant are generated and applied (title and thumbnail edits are permitted at any time on the Data API), with before/after CTR logged at day 28. Test & Compare has no public API, so the A/B launch happens through the QAG-02 approval bot. This is the only views-per-video lever that costs no new production and no new library (DECISIONS.md D-15)."
+    },
+    {
+      "id": "INF-06",
+      "track": "T01",
+      "phase": "P0_MVP_DAYS_1_7",
+      "priority": "P0",
+      "status": "done",
+      "effort_hours": 3,
+      "title": "Build the typed contract package, schema versions and golden fixtures for every pipeline boundary",
+      "dependencies": [
+        "INF-03"
+      ],
+      "acceptance_criteria": "One package defines strict models for TopicBrief, DataBrief, FactRecord, SceneGraph, AudioSpec, RenderSpec, QCReport, ApprovalRecord, PublishReceipt, CostEvent and StageResult, each carrying a schema_version with a compatibility check that refuses a mismatched fixture. Every model has a valid and an invalid golden JSON fixture, and a test asserts that the contract package imports no provider SDK (providers depend on contracts, never the reverse). IMPLEMENTATION_READINESS sections 2.3 and 4B."
+    },
+    {
+      "id": "INF-07",
+      "track": "T01",
+      "phase": "P0_MVP_DAYS_1_7",
+      "priority": "P0",
+      "status": "done",
+      "effort_hours": 3,
+      "title": "Build the content-addressed artifact store with migration, restore and backup smoke tests",
+      "dependencies": [
+        "INF-03"
+      ],
+      "acceptance_criteria": "Immutable artifacts are written to hash-addressed paths, a rebuilt input or config version creates a new artifact rather than overwriting one, and deleting an artifact is refused by the writer. SQLite runs under migrations with WAL and foreign keys, and two commands exit non-zero on failure: a migrate-then-restore smoke test that rebuilds a fixture warehouse from a backup, and a verification run that hashes the restored database against the backup manifest. IMPLEMENTATION_READINESS sections 4B and 9."
+    },
+    {
+      "id": "INF-08",
+      "track": "T01",
+      "phase": "P1_SPRINT_DAYS_8_30",
+      "priority": "P0",
+      "status": "done",
+      "effort_hours": 2,
+      "title": "Enforce cost reservation and hard caps before every GPU or paid-model call",
+      "dependencies": [
+        "INF-05"
+      ],
+      "acceptance_criteria": "Every expensive stage records a pre-flight estimate, reserves it against the daily and monthly cap, and refuses to start when the reservation would breach either; a policy that allows a cheaper preset may downgrade instead of blocking, and the downgrade is recorded. Actual provider and worker cost is written back after completion, failed attempts and operator minutes are included in episode cost, and a warning alert fires at the configured threshold. No agent-writable path can raise a cap. IMPLEMENTATION_READINESS section 7.1."
+    },
+    {
+      "id": "INF-09",
+      "track": "T01",
+      "phase": "P3_SCALE_MONTHS_7_36",
+      "priority": "P1",
+      "status": "todo",
+      "effort_hours": 2,
+      "title": "Run the R18 recovery drill: rebuild one published episode from the R2 archive and frozen snapshots alone",
+      "dependencies": [
+        "INF-04",
+        "VAL-01"
+      ],
+      "acceptance_criteria": "One already-published episode is rebuilt end to end using only the R2 archive, the frozen source snapshots and the config in git: the script, audio, render, master and QC report are regenerated and their logical hashes match the originals. The drill is timed, every step that needed undocumented local state is written down and fixed, and the result is recorded in docs/BASELINE.md against rule R18. A restore that has never been rehearsed does not count as insurance."
+    },
+    {
+      "id": "ORC-03",
+      "track": "T10",
+      "phase": "P1_SPRINT_DAYS_8_30",
+      "priority": "P0",
+      "status": "todo",
+      "effort_hours": 2.5,
+      "title": "Build the deterministic replay command and the retry/quarantine error taxonomy",
+      "dependencies": [
+        "ORC-01",
+        "DAT-09"
+      ],
+      "acceptance_criteria": "A replay command re-runs a finished episode against fixtures with outbound network disabled and reproduces the same logical artifact hashes, with timestamps isolated from content hashes; every stage writes a durable StageResult and event row including attempt number, validator verdicts and a replay reference. Errors are classified transient / repairable / permanent / suspected-corruption before any retry: transient retries with bounded backoff, repairable gets a targeted repair that creates a new hash, permanent blocks, and corruption moves the run to QUARANTINED for operator inspection. No failure may return a success-shaped empty artifact. IMPLEMENTATION_READINESS sections 5.3 and 6."
+    },
+    {
+      "id": "CMP-06",
+      "track": "T11",
+      "phase": "P1_SPRINT_DAYS_8_30",
+      "priority": "P0",
+      "status": "todo",
+      "effort_hours": 2,
+      "title": "Build the asset license ledger and publish-private-by-default policy",
+      "dependencies": [
+        "CMP-02",
+        "PUB-01"
+      ],
+      "acceptance_criteria": "Every dataset, music stem, SFX and reused asset used by an episode has a ledger row recording license, source URL, retrieval date and required attribution, and the publish step refuses an episode with an unlicensed asset or a missing attribution. Uploads default to private or unlisted, and the transition to public requires an ApprovalRecord naming reviewer, timestamp and artifact hash. The Content ID and reused-content checks read the same ledger. IMPLEMENTATION_READINESS section 8."
+    },
+    {
+      "id": "ANA-07",
+      "track": "T12",
+      "phase": "P0_MVP_DAYS_1_7",
+      "priority": "P0",
+      "status": "todo",
+      "effort_hours": 1.5,
+      "title": "Record operator-review telemetry at the approval gate and feed it to the capacity profiles",
+      "dependencies": [
+        "QAG-02"
+      ],
+      "acceptance_criteria": "The approval bot records request, first-look, approve/reject and repair timestamps per episode, and a report sums review minutes per episode and per day against the capacity profile recorded in BASELINE.md rule R19. The figure is the input to rule R14: five consecutive days above 45% of available hours must be visible in the report before it is acted on, and the numbers land in SQLite rather than in memory."
     }
   ]
 }

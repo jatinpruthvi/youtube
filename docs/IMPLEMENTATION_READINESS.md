@@ -11,13 +11,15 @@ This document is the operating handoff for an AI coding agent. An agent should r
 [`AGENTS.md`](../AGENTS.md), [`ARCHITECTURE.md`](ARCHITECTURE.md), [`ARCHITECTURE_IMPROVEMENTS.md`](ARCHITECTURE_IMPROVEMENTS.md),
 [`COST_OPTIMIZATION.md`](COST_OPTIMIZATION.md), [`DECISIONS.md`](DECISIONS.md), and [`tracker/items.json`](../tracker/items.json).
 
-## 1. The highest-priority correction
+## 1. The integration gate (corrected in the tracker, not just here)
 
-`VAL-01` is currently displayed as unblocked, but it requires nearly every factory subsystem. This is a tracker defect, not
-an implementation shortcut. An agent following `python3 scripts/track.py next` could attempt to produce the first episode
-before the warehouse, contracts, audio, renderer, QC, and publishing path exist.
+When this document was first written, `VAL-01` was displayed as unblocked even though it requires nearly every factory
+subsystem — a tracker defect, not an implementation shortcut: an agent following `python3 scripts/track.py next` could have
+attempted the first episode before the warehouse, contracts, audio, renderer, QC and publishing path existed. **That is now fixed
+in `tracker/items.json`, which is the authority**: `VAL-01` carries twelve dependencies and no longer appears in `track.py next`.
+`scripts/check_readiness.py` fails the build if it ever becomes reachable again.
 
-The correct execution dependency is:
+The intended execution dependency is:
 
 ```text
 INF-01 -> INF-02 -> INF-03
@@ -406,7 +408,28 @@ enough:
 - publish-private-by-default policy;
 - reproducibility report for `VAL-01`.
 
-If a control cannot be pointed to by a tracker ID and acceptance criterion, it is not scheduled work.
+If a control cannot be pointed to by a tracker ID and acceptance criterion, it is not scheduled work. The mapping below is the
+authority for that rule, and `scripts/check_readiness.py` fails if any row loses its item, if an item is missing from
+`tracker/items.json`, or if a control in this list has no row:
+
+| Control | Tracker item | Effort |
+| :--- | :---: | ---: |
+| typed contract package and schema fixture generation | `INF-06` | 3.0h |
+| migration and restore smoke tests | `INF-07` | 3.0h |
+| content-addressed artifact store | `INF-07` | - |
+| durable stage-event and result records | `ORC-03` | 2.5h |
+| deterministic replay command | `ORC-03` | - |
+| retry classification and quarantine handling | `ORC-03` | - |
+| backup verification and recovery drill | `INF-09` | 2.0h |
+| secrets and configuration validation | `INF-03` | (AC extended) |
+| provider and episode cost reservation | `INF-08` | 2.0h |
+| operator-review telemetry | `ANA-07` | 1.5h |
+| rights and license ledger | `CMP-06` | 2.0h |
+| publish-private-by-default policy | `CMP-06` | - |
+| reproducibility report for `VAL-01` | `VAL-01` + `ORC-03` | - |
+
+Seven of the thirteen needed new work; four were already covered by an existing acceptance criterion. The seven cost **16.0h**, which
+is why the plan is now **69 items / 186.5h** (`DECISIONS.md` D-19).
 
 ## 10. AI task template for implementation
 

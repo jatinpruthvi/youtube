@@ -1,0 +1,35 @@
+{
+  "ApprovalRecord": {
+    "expect": "exactly one episode"
+  },
+  "AudioSpec": {
+    "expect": "at least 1 item"
+  },
+  "CostEvent": {
+    "expect": "attempts 1..n in order"
+  },
+  "DataBrief": {
+    "expect": "unknown facts"
+  },
+  "FactRecord": {
+    "expect": "unit"
+  },
+  "PublishReceipt": {
+    "expect": "http_status"
+  },
+  "QCReport": {
+    "expect": "contradicts its checks"
+  },
+  "RenderSpec": {
+    "expect": "preset 1440p60 means 2560x1440@60"
+  },
+  "SceneGraph": {
+    "expect": "repeats back-to-back"
+  },
+  "StageResult": {
+    "expect": "no output artifact"
+  },
+  "TopicBrief": {
+    "expect": "does not follow from its components"
+  }
+}

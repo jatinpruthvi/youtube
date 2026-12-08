@@ -40,7 +40,7 @@ Runs the documentation and tracker checks in order and fails if any of them fail
                    requires track.py validate to fail on each, so the graph
                    check cannot go quiet without this test noticing
 
-All eight scripts are stdlib-only and resolve the repo root from their own path,
+All thirteen scripts are stdlib-only and resolve the repo root from their own path,
 so this works from any working directory. Shared helpers live in doccheck.py.
 """
 import os
@@ -49,7 +49,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHECKS = ("check_memo.py", "check_render.py", "check_goal.py", "check_decisions.py",
-          "check_baseline.py", "check_consistency.py", "selftest_goal.py", "selftest_track.py")
+          "check_baseline.py", "check_consistency.py", "check_readiness.py",
+          "check_earnings.py", "check_design.py", "check_cost.py", "check_oss.py", "check_freetier.py", "check_arch.py", "check_gate.py", "check_oauth.py", "check_freeze.py", "selftest_goal.py", "selftest_track.py")
 
 failed = []
 for name in CHECKS:

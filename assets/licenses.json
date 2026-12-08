@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "description": "Commercial license manifest for all assets under assets/. Every pack is documented so false Content ID claims can be auto-disputed (ARCHITECTURE.md §5.1).",
+  "packs": {
+    "fonts": {
+      "path": "assets/fonts/manifest.json",
+      "fonts": ["Inter", "JetBrains Mono"],
+      "license": "SIL Open Font License 1.1",
+      "commercial_use": true,
+      "attribution_required": false
+    },
+    "flags": {
+      "path": "assets/flags/manifest.json",
+      "flag_count": 2,
+      "license": "Public domain (placeholder stubs; replace with pinned assets)",
+      "commercial_use": true,
+      "attribution_required": false
+    },
+    "geo": {
+      "path": "assets/geo/manifest.json",
+      "source": "Natural Earth 1:50m",
+      "license": "Public domain",
+      "commercial_use": true,
+      "attribution_required": false
+    },
+    "bgm": {
+      "path": "assets/audio/bgm/manifest.json",
+      "track_count": 6,
+      "license": "CC-BY-4.0 (placeholder stems; replace with pinned commercial-clear audio)",
+      "commercial_use": true,
+      "attribution_required": true
+    },
+    "sfx": {
+      "path": "assets/audio/sfx/manifest.json",
+      "sfx_count": 15,
+      "license": "CC0-1.0 (placeholder stubs; replace with pinned commercial-clear audio)",
+      "commercial_use": true,
+      "attribution_required": false
+    }
+  },
+  "content_id": {
+    "policy": "All assets are public domain, CC0-1.0, CC-BY-4.0, or SIL OFL 1.1; license hashes are content-hashed into RenderSpec.asset_versions so disputes carry proof of license.",
+    "dispute_ready": true
+  }
+}

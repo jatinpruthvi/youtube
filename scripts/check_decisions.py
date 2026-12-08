@@ -121,6 +121,7 @@ added = {
     "D-12": ["REN-10"],
     "D-14": ["AUD-06"],
     "D-15": ["ANA-06"],
+    "D-19": ["INF-06", "INF-07", "INF-08", "INF-09", "ORC-03", "CMP-06", "ANA-07"],
 }
 running = 142.0
 for label, ids in added.items():
@@ -229,9 +230,15 @@ ck.ck("D-12 launch preset is 1440p60 in REN-02",
       "1440p60" in BY_ID["REN-02"]["title"], BY_ID["REN-02"]["title"])
 
 # ---- the record must not contradict the tracker -------------------------
-ck.ck("no item claims a status other than todo", all(i["status"] == "todo" for i in ITEMS))
+STATUSES = {"todo", "in_progress", "blocked", "done"}
+ck.ck("every item has a valid status", all(i["status"] in STATUSES for i in ITEMS),
+      str({i["status"] for i in ITEMS}))
+DONE = [i for i in ITEMS if i["status"] == "done"]
+ck.ck("the tracker's progress is what the docs report",
+      f"**{len(DONE)}/{TOTAL_ITEMS} items" in read("docs/TRACKER.md"), f"{len(DONE)}/{TOTAL_ITEMS}")
 ck.ck("counts agree across docs",
-      f"0/{TOTAL_ITEMS}" in DECISIONS and f"{TOTAL_ITEMS}/{TOTAL_ITEMS}" in PPM and f"**0/{TOTAL_ITEMS} items" in read("docs/TRACKER.md"),
-      f"{TOTAL_ITEMS}")
+      f"0/{TOTAL_ITEMS}" in DECISIONS and "no publish-stage item is `done`" in PPM
+      and f"**{len(DONE)}/{TOTAL_ITEMS} items" in read("docs/TRACKER.md"),
+      f"{len(DONE)}/{TOTAL_ITEMS}")
 
 sys.exit(ck.report())

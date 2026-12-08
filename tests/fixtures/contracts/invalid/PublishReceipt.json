@@ -1,0 +1,10 @@
+{
+  "episode_id": "fixture-ep01",
+  "http_status": 500,
+  "payload_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "platform": "youtube",
+  "platform_id": "dQw4w9WgXcQ",
+  "published_at": "2026-11-24T14:10:00+00:00",
+  "quota_units": 3050,
+  "visibility": "private"
+}

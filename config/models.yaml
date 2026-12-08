@@ -1,0 +1,37 @@
+# config/models.yaml — LLM model registry (DECISIONS.md D-07)
+#
+# A retired model is a config edit here, not a code release. The primary model
+# resolves scripts + SceneGraphs; the alternate provider is used as fallback
+# when the primary repeatedly fails the fact-audit gate (SCR-03).
+
+models:
+  primary:
+    provider: anthropic
+    model_id: claude-3-5-sonnet-20260101
+    cost_per_1k_input_tokens: 0.003
+    cost_per_1k_output_tokens: 0.015
+    prompt_caching: true
+    cache_ttl_minutes: 60
+    max_output_tokens: 4096
+    temperature: 0.7
+
+  alternate:
+    provider: anthropic
+    model_id: claude-3-haiku-20260101
+    cost_per_1k_input_tokens: 0.00025
+    cost_per_1k_output_tokens: 0.00125
+    prompt_caching: true
+    cache_ttl_minutes: 60
+    max_output_tokens: 4096
+    temperature: 0.7
+
+# Fact-audit retry policy (SCR-03)
+fact_audit:
+  max_repairs: 2              # second failure blocks the episode
+  fallback_on_repeat_failure: true   # switch to alternate provider
+
+# Cost budget (SCR-02: <= $0.30/script)
+cost_budget_usd_per_script: 0.30
+
+# Prompt cache target (SCR-02: >70% hit rate)
+cache_target_hit_rate: 0.70

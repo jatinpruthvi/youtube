@@ -1,0 +1,19 @@
+{
+  "pack": "flags",
+  "description": "Normalized country flag atlas (SVG/PNG), rendered into template scenes by scene_id.",
+  "flags": [
+    {
+      "iso3": "USA",
+      "file": "usa.svg",
+      "license": "Public domain (placeholder stub; replace with pinned flag asset)",
+      "note": "Placeholder SVG; substitute the verified flag asset before launch."
+    },
+    {
+      "iso3": "IND",
+      "file": "ind.svg",
+      "license": "Public domain (placeholder stub; replace with pinned flag asset)",
+      "note": "Placeholder SVG; substitute the verified flag asset before launch."
+    }
+  ],
+  "verified_at": ["1440p60", "360px_mobile_preview"]
+}

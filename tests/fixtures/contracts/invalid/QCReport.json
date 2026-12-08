@@ -1,0 +1,27 @@
+{
+  "checks": [
+    {
+      "measured": "2560x1440",
+      "name": "raster",
+      "threshold": "== preset",
+      "verdict": "pass"
+    },
+    {
+      "measured": -14.0,
+      "name": "loudness_lufs",
+      "threshold": "-14.0 \u00b1 0.5",
+      "verdict": "fail"
+    },
+    {
+      "measured": 0.0,
+      "name": "black_frames_s",
+      "threshold": "<= 0.3",
+      "verdict": "pass"
+    }
+  ],
+  "episode_id": "fixture-ep01",
+  "height": 1440,
+  "preset": "1440p60",
+  "verdict": "pass",
+  "width": 2560
+}

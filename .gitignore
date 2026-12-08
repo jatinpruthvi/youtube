@@ -6,6 +6,8 @@
 *.key
 client_secret*.json
 token.json
+secrets/
+logs/
 
 # Python
 .venv/
@@ -26,6 +28,9 @@ node_modules/
 data/episodes/
 data/*.duckdb
 data/*.duckdb.wal
+data/*.sqlite3
+data/*.sqlite3-wal
+data/*.sqlite3-shm
 data/*.parquet
 logs/
 *.mp4

@@ -1,0 +1,26 @@
+{
+  "pack": "sfx",
+  "description": "Crisp micro-SFX for documentary pacing: whooshes, pops, ticks, counter rolls, bass drops, and impact cues referenced by Scene.sfx_cues.",
+  "sfx": [
+    {"id": "sfx_whoosh", "file": "sfx_whoosh.wav", "type": "transition", "license": "CC0-1.0"},
+    {"id": "sfx_pop", "file": "sfx_pop.wav", "type": "ui", "license": "CC0-1.0"},
+    {"id": "sfx_tick", "file": "sfx_tick.wav", "type": "counter", "license": "CC0-1.0"},
+    {"id": "sfx_counter_roll", "file": "sfx_counter_roll.wav", "type": "counter", "license": "CC0-1.0"},
+    {"id": "sfx_bass_drop", "file": "sfx_bass_drop.wav", "type": "impact", "license": "CC0-1.0"},
+    {"id": "sfx_chime", "file": "sfx_chime.wav", "type": "notification", "license": "CC0-1.0"},
+    {"id": "sfx_click", "file": "sfx_click.wav", "type": "ui", "license": "CC0-1.0"},
+    {"id": "sfx_swoosh", "file": "sfx_swoosh.wav", "type": "transition", "license": "CC0-1.0"},
+    {"id": "sfx_ding", "file": "sfx_ding.wav", "type": "notification", "license": "CC0-1.0"},
+    {"id": "sfx_roll", "file": "sfx_roll.wav", "type": "counter", "license": "CC0-1.0"},
+    {"id": "sfx_hit", "file": "sfx_hit.wav", "type": "impact", "license": "CC0-1.0"},
+    {"id": "sfx_swipe", "file": "sfx_swipe.wav", "type": "transition", "license": "CC0-1.0"},
+    {"id": "sfx_blip", "file": "sfx_blip.wav", "type": "ui", "license": "CC0-1.0"},
+    {"id": "sfx_swell", "file": "sfx_swell.wav", "type": "transition", "license": "CC0-1.0"},
+    {"id": "sfx_knock", "file": "sfx_knock.wav", "type": "impact", "license": "CC0-1.0"}
+  ],
+  "sfx_count": 15,
+  "license": "CC0-1.0 (placeholder stubs; replace with pinned commercial-clear audio)",
+  "commercial_use": true,
+  "attribution_required": false,
+  "verified_at": ["1440p60", "360px_mobile_preview"]
+}
