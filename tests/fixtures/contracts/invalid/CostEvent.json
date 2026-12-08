@@ -1,0 +1,14 @@
+{
+  "charges": [
+    {
+      "attempt_no": 2,
+      "resource_minutes": 11.0,
+      "succeeded": true,
+      "usd": 0.27
+    }
+  ],
+  "episode_id": "fixture-ep01",
+  "estimated_usd": 0.31,
+  "provider": "runpod-4090",
+  "stage": "render"
+}

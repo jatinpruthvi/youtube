@@ -1,0 +1,10 @@
+{
+  "pack": "geo",
+  "description": "Natural Earth 1:50m world boundaries used by WorldChoroplethMap and SpotlightCountryCard.",
+  "file": "world.stub.json",
+  "source": "Natural Earth 1:50m cultural vectors",
+  "source_url": "https://www.naturalearthdata.com/",
+  "license": "Public domain",
+  "note": "Placeholder stub (USA, IND only); replace with the full 1:50m GeoJSON before launch.",
+  "verified_at": ["1440p60", "360px_mobile_preview"]
+}

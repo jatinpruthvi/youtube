@@ -1,8 +1,9 @@
-# Per-item PPM review - all 62 tracker items
+# Per-item PPM review - all 69 tracker items
 
 > **Revision note.** The original review covered the 51 items that existed when it was written. `DECISIONS.md` D-04 added five
 > (`VAL-01`, `DAT-09`, `SHR-01`, `ANC-01`, `CMP-05`), reviewed in their own rows and in **section 9**; `DECISIONS.md` D-10 later added
-> three more (`TOP-04`, `PUB-04`, `ANA-05`), reviewed in section 10, D-12 added `REN-10`, and D-14/D-15 added `AUD-06` and `ANA-06`. The
+> three more (`TOP-04`, `PUB-04`, `ANA-05`), reviewed in section 10, D-12 added `REN-10`, D-14/D-15 added `AUD-06` and `ANA-06`, and
+> D-19 added the seven readiness controls `INF-06`-`INF-09`, `ORC-03`, `CMP-06` and `ANA-07`, reviewed in section 11. The
 > group arithmetic in sections 2-5 is left exactly as derived for the twelve-item package, because none of the five changes a
 > group total: three are $0 levers and two open a new group (G8) that was never additive to the twelve.
 
@@ -13,7 +14,7 @@ Answer for every item in `tracker/items.json`, in tracker order, with the arithm
 
 ## 0. Which inputs are measured, and which are assumed
 
-**This repository contains no measured performance data.** `src/` does not exist, so no pipeline has run; all 62 tracker items
+**This repository contains no measured performance data.** `src/` does not exist, so no pipeline has run; all 69 tracker items
 are `todo`, so no episode has been produced, nothing has been uploaded, and no revenue or analytics row exists anywhere in the
 repo. There is no YouTube Studio export, no CTR log, no RPM history and no invoice in this repository.
 
@@ -21,12 +22,12 @@ So the honest position is: **the revenue side is entirely assumed; the only hard
 
 | Input | Value used | Status | Where it comes from | Plausible range |
 |---|---|---|---|---|
-| Published episodes | 0 | **MEASURED** | tracker: 62/62 items `todo` | 0 |
+| Published episodes | 0 | **MEASURED** | tracker: no publish-stage item is `done` | 0 |
 | Revenue earned to date | $0 | **MEASURED** | no channel exists (`CMP-01` todo) | $0 |
 | Library size | 900 videos | ASSUMED | `01-ai-data-documentary-branches.md`, Month 13-16 projection row | 360 - 1,500 |
 | Views per video per day | **40 / 61 / 94** (low / likely / high) | ASSUMED | branches projection rows: 61 at Month 13-16 (55,000 / 900), 94 at Month 25-28 (170,000 / 1,800); 40 is this review's floor | 40 - 94 |
 | RPM | $7 | ASSUMED | ARCHITECTURE sec.6: $8-16 RPM, $10 baseline | $5 - $16 |
-| Monthly cost | $85 | ASSUMED (list prices, not an invoice) | ARCHITECTURE sec.5 Topology A table | $64 - $100 |
+| Monthly cost | $85 | ASSUMED (list prices, not an invoice) | `COST_REVIEW.md` §1 — the pre-`L1`, pre-`D-13` list-price total; kept at the high end deliberately | $64 - $100 |
 | US share of revenue | 40% | ASSUMED | not stated anywhere in the repo | 25% - 55% |
 | FB In-Stream lift | +15% | ASSUMED | ARCHITECTURE sec.6: "+15% to +30%" | +15% - +30% |
 | Non-EN RPM | **per-market index** of English RPM (sec.0.1) | ASSUMED | external country-RPM estimates; the repo measures none | `de` 0.65 down to `hi` 0.12 |
@@ -398,17 +399,23 @@ enough to change the order.
 A low rank is not a reason to skip an item: `REN-02` and `PUB-02` are prerequisites for items above them, and `PUB-02` is the floor
 of G5. `SHR-01` and `ANC-01` are ranked in section 9 instead, because they move variables this table's twelve never touched.
 
-## 5. The 46 items that do not move PPM
+## 5. The 53 items that do not move PPM
 
 Sixteen items move PPM - the twelve in section 4, `SHR-01` and `ANC-01` in group G8 (section 9), `ANA-05` inside G6, and `ANA-06`
-inside G1. The other 46 do not, and adding them to a forecast is how the plan's earlier numbers got inflated: 4 with negligible
-cost savings, 6 unpriceable, and 36 at exactly $0.
+inside G1. The other 53 do not, and adding them to a forecast is how the plan's earlier numbers got inflated: 4 with negligible
+cost savings, 6 unpriceable, and 43 at exactly $0 - including the seven readiness controls added by D-19, which buy correctness
+rather than revenue.
 
 * **Gates - not deltas:** `CMP-01`, `CMP-03`, `PUB-01`, `VAL-01`. The base already assumes they passed, so they cannot be counted twice.
 * **Risk spine - large if a failure happens, $0 until it does:** `DAT-02`, `DAT-03`, `DAT-06`, `DAT-07`, `SCR-03`, `CMP-02`,
   `AUD-04`, `QAG-01`, `DAT-09`, `AUD-06`. `AUD-06` is the sharpest case in the list: the repository's one non-negotiable claim is
   0% hallucination, and nothing else verifies what the voice actually says. A demonetisation or a strike costs more than the entire base; that is insurance, not a lever.
-* **Labour savers:** `DAT-08`, `ORC-01`, `ORC-02`, `QAG-02`, `ANA-01`, `INF-05`. Hours, not dollars.
+* **Labour savers:** `DAT-08`, `ORC-01`, `ORC-02`, `QAG-02`, `ANA-01`, `INF-05`. Hours, not dollars. `ANA-07` belongs here too: it
+  records the review minutes that rule R14 acts on, which is a capacity instrument rather than a revenue lever.
+* **Readiness controls (D-19) - $0, and the reason the gate can pass at all:** `INF-06` (contracts and goldens), `INF-07`
+  (artifact store, migrations, restore), `INF-08` (cost reservation and caps), `INF-09` (the R18 recovery drill), `ORC-03` (replay,
+  retry taxonomy, quarantine), `CMP-06` (license ledger, private-by-default publishing). "No PPM impact" is not "no value": without
+  these, `VAL-01`'s acceptance criteria cannot be met, and an unmet gate is worth less than nothing at month 24.
 * **Negligible cost wins (counted, in group C):** `INF-01` +$12, `INF-04` +$2, `SCR-02` +$2, `AUD-01` +$5 - $21/month at every
   base, all under $7/h at the tracker's own effort estimates.
 * **Mechanism, not margin:** `REN-01`, `REN-03` to `REN-09`, `SCR-01`, `TOP-01`, `DAT-01`, `AUD-03`, `AUD-05`.
@@ -594,3 +601,20 @@ revenue-side surfaces. These three were missing from a tracker that had no line 
 **G9 is deliberately unpriceable and excluded from sections 2-4.** Session bridging has a documented mechanism and no measured size
 in this repository, exactly like the four items in section 6 - so it is counted at $0 there rather than given an invented percentage.
 `ANA-05` joins G6 because a refresh is a refresh whether a cron or the owner runs it, and counting both would double G6.
+
+---
+
+## 11. The seven readiness controls (D-19)
+
+These items exist because `IMPLEMENTATION_READINESS.md` §9 requires the controls and, by its own rule, an unscheduled control is not
+work. None of them moves PPM, and that is the point: they are what makes the `VAL-01` gate passable at all.
+
+| ID | Item | Kind | Group | Verdict | $/month delta (arithmetic) | Worth the hours? |
+|---|---|---|---|---|---|---|
+| `INF-06` | Typed contract package, schema versions and golden fixtures for every boundary <sub>3h - P0</sub> | b | - | No impact | $0 - it converts "the pipeline works" into "the pipeline cannot produce a malformed boundary object" | Yes - the cheapest bug class to prevent is the one that crosses a stage |
+| `INF-07` | Content-addressed artifact store with migration, restore and backup smoke tests <sub>3h - P0</sub> | b | - | No impact | $0 - an immutable artifact is what makes a re-render, a dispute or a rollback possible | Yes - without it, a rerun silently overwrites the evidence |
+| `INF-08` | Cost reservation and hard caps before every GPU or paid-model call <sub>2h - P0</sub> | b | - | No impact (protects the cost base, added to group C only when it fires) | $0 measured; its value is the loss it prevents, and the loss is unbounded if a retry loop is left running | Yes - a $100/mo budget is one runaway loop away from being false |
+| `INF-09` | The R18 recovery drill: rebuild one published episode from R2 and frozen snapshots <sub>2h - P1</sub> | b | - | No impact | $0 unless the channel is lost, at which point it is the entire library | Yes - `R18` demanded this drill and nothing performed it; the drill is the insurance |
+| `ORC-03` | Deterministic replay command plus the retry/quarantine error taxonomy <sub>2.5h - P0</sub> | b | - | No impact | $0 - but a blocker that cannot be reproduced cannot be fixed | Yes - it is also the item that makes `VAL-01`'s "replay evidence" criterion true |
+| `CMP-06` | Asset license ledger and publish-private-by-default policy <sub>2h - P0</sub> | b | - | No impact | $0 - a licence gap is a strike or a takedown, which is negative revenue | Yes - one unlicensed stem can cost the channel |
+| `ANA-07` | Operator-review telemetry at the approval gate, feeding the capacity profiles <sub>1.5h - P0</sub> | b | - | No impact | $0 - it is the instrument rule R14 reads; without it the load rule has no input | Yes - the binding constraint in `BASELINE.md` §8 is the calendar, and this is the only item that measures it |

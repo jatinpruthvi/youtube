@@ -1,0 +1,14 @@
+{
+  "ended_at": "2026-11-24T13:20:00+00:00",
+  "episode_id": "fixture-ep01",
+  "input_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "output_hashes": [
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  ],
+  "replay_ref": "python -m factory.replay --episode fixture-ep01 --stage render",
+  "run_id": "run-0001",
+  "stage": "render",
+  "stage_version": "1.0",
+  "started_at": "2026-11-24T13:00:00+00:00",
+  "verdict": "ok"
+}

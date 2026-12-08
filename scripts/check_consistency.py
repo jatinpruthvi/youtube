@@ -29,19 +29,31 @@ baseline = read("docs/BASELINE.md")
 audit = read("docs/DECISION_AUDIT.md")
 tracker = read("docs/TRACKER.md")
 
+done = [i for i in items if i["status"] == "done"]
+remaining = sum(float(i["effort_hours"]) for i in items if i["status"] != "done")
+remaining_text = f"{remaining:.1f}h"
+published = [i for i in items if i["status"] == "done" and i["track"].startswith("T07")]
+
 required_claims = (
-    (baseline, f"{count_text}/{count_text} items `todo`", "BASELINE item count"),
+    (baseline, "no publish-stage item is `done`", "BASELINE published count") if not published
+    else (baseline, "published", "BASELINE published count"),
     (baseline, f"{effort_text} | {effort_text}", "BASELINE effort"),
     (audit, f"`tracker/items.json` ({count} items, {effort_text})", "audit tracker source"),
-    (tracker, f"{0}/{count} items", "TRACKER progress count"),
-    (tracker, f"{effort_text} remaining", "TRACKER effort"),
+    (tracker, f"**{len(done)}/{count} items", "TRACKER progress count"),
+    (tracker, f"{remaining_text} remaining", "TRACKER effort"),
 )
 for document, claim, label in required_claims:
     if claim not in document:
         fail(f"{label} does not match tracker ({claim!r})")
 
 stale_claims = (
+    (baseline, "62/62 items `todo`"),
+    (baseline, "170.5h | 170.5h"),
+    (audit, "tracker/items.json (62 items, 170.5h)"),
+    (tracker, "0/62 items"),
     (baseline, "60/60 items `todo`"),
+    (baseline, "69/69 items `todo`"),
+    (tracker, "0/69 items"),
     (baseline, "166.5h | 166.5h"),
     (audit, "tracker/items.json (60 items, 166.5h)"),
     (tracker, "0/60 items"),

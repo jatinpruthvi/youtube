@@ -151,6 +151,6 @@ produce six unreadable numbers *and* divide the one asset that compounds: cluste
 - [ ] Publishing capacity is measured and recorded as episodes/week, build/review hours, and cost/episode, zero fact-audit violations, zero copyright/policy strikes.
 - [ ] `VAL-01` is published through the complete 1440p60 factory and contributes measured operating telemetry.
 - [ ] **Average end-to-end automated pipeline time** ≤ 45 minutes per episode on the CPX41 control plane + on-demand RTX 4090 worker.
-- [ ] **Operating spend** verified as a cost of ≤ $100–$115/month (compute + LLM API + storage).
+- [ ] **Operating spend** verified against the deployment ledger: the **envelope** is $100/month of cost and the **meter** at 30 episodes is $21.79–$27.32 (`COST_REVIEW.md` §5). The old "operating band" above the envelope is retired (`R23`, `PRE_FREEZE_GATE.md` §8).
 - [ ] **Baseline telemetry captured** across all 30 videos: Top 5 CTR hooks, Top 5 Average View Duration (AVD) pacing styles, and Tier-1 (US/UK/CA/AU) audience percentage ≥ 55%.
 - [ ] **Channel momentum:** Clear path to YouTube Partner Program (1,000 subscribers + 4,000 valid public watch hours) triggered by the top 3–5 breakout evergreen videos.

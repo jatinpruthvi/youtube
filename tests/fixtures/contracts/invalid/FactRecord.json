@@ -1,0 +1,10 @@
+{
+  "fact_id": "F001",
+  "indicator": "NY.GDP.PCAP.PP.CD",
+  "iso3": "CHE",
+  "license": "CC-BY-4.0",
+  "period": "2024",
+  "snapshot_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "source": "worldbank",
+  "value": 82400.0
+}

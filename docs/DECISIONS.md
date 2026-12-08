@@ -8,7 +8,7 @@ here, once, with the arithmetic that decided them.
 
 ---
 
-## Summary of the eighteen decisions
+## Summary of the twenty-two decisions
 
 | ID | Decision | Consequence in the repo | Evidence class |
 | :--- | :--- | :--- | :--- |
@@ -30,9 +30,14 @@ here, once, with the arithmetic that decided them.
 | **D-16** | **Publishing capacity is measured and subscriber conversion is P0** | `SPRINT_30_DAYS.md` is replaced by a capacity-led execution sequence; `PUB-04` remains P0 | build, review, policy, demand, and platform throughput determine the safe cadence |
 | **D-17** | **Cadence is measurement-gated, and the commodity-versus-editorial bet is chosen explicitly** | `D-01`'s time-based ramp becomes conditional on R9/R10/R15/R20 | the plan assumes mass-production cost *and* editorial RPM; that pair cannot both be true |
 | **D-18** | **Every threshold in the rule set must be derived and machine-checked — twelve of them were not** | R2–R5, R8–R10, R13–R17, R20 corrected; `check_baseline.py` re-derives each | round 3 audited the arithmetic and left the thresholds unaudited; two of them were harmful |
+| **D-19** | **Every control the readiness contract requires is now scheduled work, not a paragraph** | seven items added (`INF-06`–`INF-09`, `ORC-03`, `CMP-06`, `ANA-07`); 62 → 69 items, 170.5h → 186.5h | `IMPLEMENTATION_READINESS.md` §9 named thirteen controls and only four had a tracker ID, which by its own rule meant nine of them were not work |
+| **D-20** | **The deployment ledger has one home, and its three ceilings are named** | `ARCHITECTURE.md` §4 keeps the topology and drops the dollar table; `COST_REVIEW.md` §1 is the ledger; `R23` makes a restated figure a defect | six documents quoted three different totals, and "the cap" meant $100, $77 and $65 on the same page |
+| **D-21** | **The always-on GPU box is rejected, not kept as a fallback** | Topology B struck from `ARCHITECTURE.md` §4 with its arithmetic; `INF-01` procures the metered worker only | 720 GPU-hours bought to use 5.4–9.8: 98.6–99.3% idle, 22–30× the metered cost per GPU-hour |
+| **D-22** | **The Google Cloud project is created in `Personal` mode; a `Testing` client is never used** | `OAUTH_DESIGN.md`; `INF-03` asserts the mint response and canaries daily; `R25` | a `Testing` client is issued a refresh token that expires in 7 days, and the user type is a one-time choice that cannot be entered later |
 
-Total plan effort moves from 142.0h to **170.5h** (0/62 items). The 22.5h increase buys the first real launch episode, one test harness,
-three levers that were priced but never scheduled, and the three views-per-video levers in D-10.
+Total plan effort moves from 142.0h to **186.5h** (0/69 items). The 44.5h increase buys the first real launch episode, one test harness,
+three levers that were priced but never scheduled, the three views-per-video levers in D-10, the audio back-check and back-catalogue
+pass in D-14/D-15, and — in D-19 — the nine controls the readiness contract required but nobody had scheduled.
 
 ---
 
@@ -166,6 +171,7 @@ proof gate, and no production component is implemented only for a throwaway epis
 | `AUD-06` blocking every publish; `ANA-06` on the monthly cron; rules R13–R18 in `BASELINE.md` | D-14, D-15 |
 | The capacity table in `SPRINT_30_DAYS.md`; `PUB-04` at P0; rules R19–R20 | D-16, D-17 |
 | Every derived threshold re-computed in `check_baseline.py` §10; the conversion identity and the coverage ratio | D-18 |
+| The §9 control map in `IMPLEMENTATION_READINESS.md`, verified by `check_readiness.py`; the seven scheduled controls | D-19 |
 | `python3 scripts/track.py validate` and `python3 scripts/check_docs.py` | D-04 and every figure in this file |
 
 ---
@@ -343,14 +349,14 @@ one of three profiles, recorded on Day 1 (rule **R19**):
 
 | Capacity | 30 episodes in | Episodes per week |
 | :--- | :---: | :---: |
-| 3h/day (side project) | **77–97 days** | 2–3 |
-| 5h/day (part-time) | **46–58 days** | 4–5 |
-| 8h/day (full-time) | **29–36 days** | 6–7 |
+| 3h/day (side project) | **82–102 days** | 2–3 |
+| 5h/day (part-time) | **49–61 days** | 4–5 |
+| 8h/day (full-time) | **31–38 days** | 6–7 |
 
 Subscriber conversion is simultaneously promoted to **P0**: `PUB-04` moves from the Days 18–25 window to Day 4 work, and `ANA-01`
 now records subscribers per 1,000 views per episode.
 
-**Why.** The build is 170.5h and review is 2–4h per episode, so 30 episodes cost **230–290h**. The old 33-day window implied
+**Why.** The build is 186.5h and review is 2–4h per episode, so 30 episodes cost **246.5–306.5h**. The old 33-day window implied
 7–8.8h/day *before* anything goes wrong, and it was only ever true for a full-time operator who also happened to have no review
 overruns. Meanwhile the finding that forced the second change: at a 1% subscribe rate the YPP subscriber gate needs ~3,333
 views/video, i.e. the same v ≈ 111 as the 36-month path. Conversion is the gate, and it is the one term the operator controls —
@@ -410,3 +416,127 @@ detectable CTR effect, and the coverage ratio. The register now says what it can
 
 **Rejected.** Leaving the corrections in prose ("R13 was actually 1.82%") without changing the rule. A rule that is wrong in the
 document and right in a paragraph is still wrong where it is read — at the moment it fires.
+
+---
+
+## D-19 — The readiness contract's controls are scheduled, not described
+
+**Decision.** `IMPLEMENTATION_READINESS.md` §9 lists thirteen controls that must exist before the project is implementation-ready,
+and states its own rule: *"If a control cannot be pointed to by a tracker ID and acceptance criterion, it is not scheduled
+work."* Four of the thirteen were covered by an existing item. The other nine existed only in prose — mentioned inside `VAL-01`'s
+acceptance criteria, which is a terminal integration item, not a build task. Seven items now carry them:
+
+| Control (readiness §9) | Now scheduled as | Hours |
+| :--- | :--- | ---: |
+| typed contract package and schema fixture generation | `INF-06` | 3.0 |
+| migration and restore smoke tests | `INF-07` | 3.0 |
+| content-addressed artifact store | `INF-07` | — |
+| durable stage-event and result records | `ORC-03` | 2.5 |
+| deterministic replay command | `ORC-03` | — |
+| retry classification and quarantine handling | `ORC-03` | — |
+| backup verification and recovery drill | `INF-09` | 2.0 |
+| secrets and configuration validation | `INF-03` (AC extended) | — |
+| provider and episode cost reservation | `INF-08` | 2.0 |
+| operator-review telemetry | `ANA-07` | 1.5 |
+| rights and license ledger | `CMP-06` | 2.0 |
+| publish-private-by-default policy | `CMP-06` | — |
+| reproducibility report for `VAL-01` | `VAL-01` AC + `ORC-03` | — |
+
+**Why.** This is the same class of defect as `D-18`, one level up: the previous rounds audited numbers and thresholds, and never
+audited **whether the work that the documents demand is actually in the tracker**. `VAL-01`'s acceptance criteria already claimed
+"replay evidence", "artifact hashes" and "operator review time" — but no item built a replay command, an artifact store, or a review
+telemetry path, so the gate would have failed on the last item of the plan, after 170h of build, with nothing scheduled to fix it.
+`R18` had the same shape: it demands a rehearsed restore drill and no item performed one, which is exactly the failure mode the
+readiness doc warns about. `INF-09` is now that drill.
+
+**Consequence.** 62 → **69 items**, 170.5h → **186.5h**, 85 → **105 dependency edges**. The capacity calendar moves with it
+(`D-16`): **82–102 days** at 3h/day, **49–61** at 5h/day, **31–38** at 8h/day, and the retired 45-day window would have implied
+**5.5–6.8h/day** before a single retry. `check_readiness.py` now fails if any §9 control loses its tracker ID, if `VAL-01` ever
+becomes reachable again, or if a document promises 4K60 at launch or a fixed publishing rate.
+
+**Rejected.** Leaving the controls in `VAL-01`'s acceptance criteria and calling them scheduled. An acceptance criterion on the
+last item is a wish; an item with dependencies and a testable criterion is work.
+
+---
+
+## D-20 — The deployment ledger has one home, and its three ceilings are named
+
+**Decision.** `ARCHITECTURE.md` §4 stops carrying a table of dollar line items. It carries the **topology** — which box, which storage,
+where the state lives — and cites `COST_REVIEW.md` §1 for every figure. Three quantities that were all called "the cap" are named
+once, in one vocabulary:
+
+| Quantity | Value | What it is |
+| :--- | :---: | :--- |
+| **Envelope** | $100/month of cost | the pre-revenue risk ceiling (`R21`). It does not move when a box is resized |
+| **Reservation** | **$65/month of cost** after L1 ($77 before it) | the sum of the four line caps for the deployed box: CPX31 + GPU + storage + LLM |
+| **Meter** | **$21.79–$27.32/month of cost** at 30 episodes, $31.90–$45.72 at 75 | what is actually spent (`COST_REVIEW.md` §5) |
+
+`R23` then makes the general rule: a figure lives in exactly one document, and every other mention is a pointer.
+
+**Why.** The architecture's §4 table totalled **~$85–100/month** while the cost review's cap column totalled **$77**, the cost plan's
+envelope said **$100**, and `PPM_REVIEW.md` priced the same stack at **$85**. Worse than a disagreement: `COST_REVIEW.md` §2 said
+"**$54.28** of headroom under the cap" — a figure that is correct against the **$100 envelope** and wrong against the $77 the sentence
+sits under. `check_cost.py` had been asserting it as `100 − after75`, which proves the prose and the test had drifted apart while both
+passed. A restated figure is not redundancy; it is an unpriced liability that fires when a reader trusts the version that did not move.
+
+**Consequence.** `ARCHITECTURE.md` §4 is a topology section whose only numbers are three named ceilings and the worker cap, and
+`scripts/check_arch.py` fails if a cost total reappears in it, if the reservation is not $65, or if any document re-introduces a fourth
+word for "the money". `COST_OPTIMIZATION.md` carries a supersession banner rather than a second ledger.
+
+**Rejected.** Keeping §4's table because "architects need the numbers in one place". They do — in one place, and that place is the
+ledger. Two convenient copies is how the three totals above came to exist.
+
+---
+
+## D-21 — The always-on GPU box is rejected, not demoted to a fallback
+
+**Decision.** Topology B — one persistent GPU box running the whole pipeline — is struck from the architecture. There is no fallback
+topology: if the metered worker is unavailable, the pipeline waits, because waiting costs nothing and a permanently idle GPU costs
+$65–85/month of cost.
+
+| Reading | Value |
+| :--- | :---: |
+| GPU hours bought per month by an always-on box | 720 |
+| GPU hours used at 30 episodes | 5.4–9.8 |
+| Idle share of the paid-for box | **98.6–99.3%** |
+| Cost per GPU-hour, always-on at $65–85/month | $8.67–$12.04 |
+| Cost per GPU-hour, metered 4090 at $2.18–$3.91 for 5.4–9.8 h | $0.40 |
+
+**Why.** The previous document offered Topology B as "the fallback if one box matters more than render speed" and priced it at
+$85–110/month of cost without ever comparing it to the duty cycle it would serve. It is **22–30×** the metered cost per GPU-hour, and
+it buys a *slower* GPU. It also contradicts A6/A7 — a persistent host carrying the database and the OAuth refresh token is the
+configuration the design exists to avoid, and `R22` now forbids the free version of the same mistake.
+
+**Consequence.** One topology, one provisioning path (`INF-01`), one place the credentials live. The "single box to administer"
+advantage is real and it is worth less than 98% idle silicon; if administration ever dominates, the answer is automation of the
+control plane, not a GPU on it.
+
+**Rejected.** Keeping B as a "cheap fallback" because it is already written down. A fallback nobody can afford to run is not a
+fallback; it is a second plan that quietly contradicts the first.
+
+---
+
+## D-22 — The Google Cloud project is created in `Personal` mode
+
+**Decision.** The OAuth project for the channel is created with the **`Personal`** user type. If one already exists as `External`, it is
+published to `In production` and stays unverified. A client whose consent screen sits in `Testing` is never used for the pipeline, and
+`INF-03` fails at mint if the token exchange returns `refresh_token_expires_in`.
+
+**Why.** A `Testing`-status client is issued a refresh token that **expires in seven days** (Google identity docs, updated 2026-11-19).
+Every rule about the credential — `A7` (token never on the worker), `R22` (never the only copy on disposable hardware) — assumes it
+persists, and nobody had asked for how long. Twelve rounds of audits checked the arithmetic of the pipeline and never checked the
+lifetime of the thing that lets it publish.
+
+The obvious fix is "publish the app to production", which does stop the timer even while unverified. It is a **setting**, though: it can
+be reverted by a re-consent done in a hurry or by a project created from a template, and the only symptom is a token that dies a week
+later, weeks after the change. The **user type** is a property of the project with no `Testing` state to fall back into, no warning
+screen and no expiry field — so the fix cannot regress. It costs a one-way door that is worthless to a single-operator business, and it
+must be chosen **before the project is created**, which is why it is a decision now rather than a task later.
+
+**Consequence.** `OAUTH_DESIGN.md` carries the mint procedure (loopback + PKCE + paste-the-URL-back for a headless host), the daily
+canary, the failure taxonomy and the ten-minute recovery. `R25` makes the runtime behaviour a rule rather than an implementation
+detail: asserted at mint, canaried daily, re-consented by a human — never by code, because consent is the one step that needs a browser.
+
+**Rejected.** A weekly manual re-auth, and any "self-healing" branch that re-consents automatically. The first converts a defect into a
+standing obligation on the operator; the second walks toward Google's 100-live-token cap, where minting the next token **silently kills
+the working one**.

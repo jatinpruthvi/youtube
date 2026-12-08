@@ -1,0 +1,37 @@
+{
+  "episode_id": "fixture-ep01",
+  "facts": [
+    {
+      "fact_id": "F001",
+      "indicator": "NY.GDP.PCAP.PP.CD",
+      "iso3": "CHE",
+      "license": "CC-BY-4.0",
+      "period": "2024",
+      "snapshot_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "worldbank",
+      "unit": "USD_PPP",
+      "value": 82400.0
+    },
+    {
+      "fact_id": "F002",
+      "indicator": "NY.GDP.PCAP.PP.CD",
+      "iso3": "NOR",
+      "license": "CC-BY-4.0",
+      "period": "2024",
+      "snapshot_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": "worldbank",
+      "unit": "USD_PPP",
+      "value": 74200.0
+    }
+  ],
+  "statistics": [
+    {
+      "fact_ids": [
+        "F999"
+      ],
+      "name": "top-N spread",
+      "unit": "USD_PPP",
+      "value": 8200.0
+    }
+  ]
+}

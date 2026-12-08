@@ -1,0 +1,24 @@
+{
+  "asset_versions": {
+    "flags": "2026.10",
+    "fonts": "inter-4.0",
+    "geo": "ne-50m"
+  },
+  "episode_id": "fixture-ep01",
+  "fps": 60,
+  "height": 1440,
+  "preset": "1440p60",
+  "safe_zone_px": 96,
+  "source_footer": "Source: World Bank · 2026 · CC-BY-4.0",
+  "template_versions": {
+    "AnimatedBubbleScatter": "1.0",
+    "BarChartRace": "1.0",
+    "ChapterTitleCard": "1.0",
+    "DistributionHistogram": "1.0",
+    "DualSplitComparison": "1.0",
+    "HistoricalLineRace": "1.0",
+    "SpotlightCountryCard": "1.0",
+    "WorldChoroplethMap": "1.0"
+  },
+  "width": 2560
+}

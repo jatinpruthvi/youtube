@@ -1,0 +1,282 @@
+{
+  "acts": [
+    {
+      "index": 1,
+      "scenes": [
+        {
+          "duration_s": 20.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Switzerland reaches the top of the table at eighty-two thousand dollars.",
+          "scene_id": "s01",
+          "template": "BarChartRace"
+        },
+        {
+          "duration_s": 20.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Switzerland reaches the top of the table at eighty-two thousand dollars.",
+          "scene_id": "s02",
+          "template": "WorldChoroplethMap"
+        },
+        {
+          "duration_s": 20.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Switzerland reaches the top of the table at eighty-two thousand dollars.",
+          "scene_id": "s03",
+          "template": "SpotlightCountryCard"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s04",
+          "template": "DualSplitComparison"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s05",
+          "template": "HistoricalLineRace"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s06",
+          "template": "DistributionHistogram"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s07",
+          "template": "AnimatedBubbleScatter"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s08",
+          "template": "ChapterTitleCard"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s09",
+          "template": "BarChartRace"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s10",
+          "template": "WorldChoroplethMap"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s11",
+          "template": "SpotlightCountryCard"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s12",
+          "template": "DualSplitComparison"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s13",
+          "template": "HistoricalLineRace"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s14",
+          "template": "DistributionHistogram"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s15",
+          "template": "AnimatedBubbleScatter"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s16",
+          "template": "ChapterTitleCard"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s17",
+          "template": "BarChartRace"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s18",
+          "template": "WorldChoroplethMap"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s19",
+          "template": "SpotlightCountryCard"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s20",
+          "template": "DualSplitComparison"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s21",
+          "template": "HistoricalLineRace"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s22",
+          "template": "DistributionHistogram"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s23",
+          "template": "AnimatedBubbleScatter"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s24",
+          "template": "ChapterTitleCard"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s25",
+          "template": "BarChartRace"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s26",
+          "template": "WorldChoroplethMap"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s27",
+          "template": "SpotlightCountryCard"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s28",
+          "template": "DualSplitComparison"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s29",
+          "template": "HistoricalLineRace"
+        },
+        {
+          "duration_s": 30.0,
+          "facts": [
+            "F001"
+          ],
+          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "scene_id": "s30",
+          "template": "DistributionHistogram"
+        }
+      ],
+      "title": "The top of the table"
+    }
+  ],
+  "episode_id": "fixture-ep01",
+  "prompt_version": "p3"
+}

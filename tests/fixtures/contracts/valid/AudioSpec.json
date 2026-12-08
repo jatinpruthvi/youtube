@@ -1,0 +1,27 @@
+{
+  "episode_id": "fixture-ep01",
+  "lexicon_version": "2026.11",
+  "loudness": {
+    "integrated_lufs": -14.0,
+    "true_peak_dbtp": -1.2
+  },
+  "scenes": [
+    {
+      "scene_id": "s01",
+      "wav_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "words": [
+        {
+          "end_ms": 620,
+          "start_ms": 0,
+          "word": "Switzerland"
+        },
+        {
+          "end_ms": 980,
+          "start_ms": 620,
+          "word": "reaches"
+        }
+      ]
+    }
+  ],
+  "voice_id": "melotts-en-authoritative"
+}

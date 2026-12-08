@@ -22,7 +22,7 @@ That script is not a description of this file — it is the check this file repo
 | Source of truth | Used for |
 | :--- | :--- |
 | `IMPROVEMENT_VALUE_AT_2K.md` 1.1–1.4 constants (78% ad share, $10.50 RPM, $2.64/day of infra cost, $1,500/day of profit) | every revenue and arrival figure |
-| `tracker/items.json` (62 items, 170.5h) | every effort, count and enforcement claim |
+| `tracker/items.json` (69 items, 186.5h) | every effort, count and enforcement claim |
 | `docs/SPRINT_30_DAYS.md` gate rows | the two rates (155 and 103) the whole cadence decision rests on |
 | `git show 2f24056:docs/SPRINT_30_DAYS.md` (the pre-decision slate) | D-03's *measured* claims — the only measured numbers in the record |
 | `PPM_REVIEW.md` G5 column | the localization figures D-05 quotes |

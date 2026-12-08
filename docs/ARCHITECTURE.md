@@ -13,7 +13,8 @@ The implementation sequence, replay contract, `VAL-01` dependency correction, an
 [`IMPLEMENTATION_READINESS.md`](IMPLEMENTATION_READINESS.md).
 
 Cost ceilings and unit-cost controls are specified in
-[`COST_OPTIMIZATION.md`](COST_OPTIMIZATION.md).
+[`COST_OPTIMIZATION.md`](COST_OPTIMIZATION.md) (method) and priced in [`COST_REVIEW.md`](COST_REVIEW.md) (the ledger of record,
+`R23`). The deployment shape is §4 of this document; no dollar total is restated outside the ledger.
 
 Every architectural decision is governed by five non-negotiable constraints:
 
@@ -43,7 +44,7 @@ flowchart TB
     end
 
     subgraph S3["3. Retention Script & SceneGraph Engine"]
-        C1[Claude API + Prompt Caching] --> C2[Structured SceneGraph JSON]
+        C1["Front-tier LLM + Prompt Caching (D-07)"] --> C2[Structured SceneGraph JSON]
         C2 --> C3{Automated Fact-Audit Gate}
         C3 -->|Ungrounded Stat Found| C1
         C3 -->|100% Verified| C4[Approved Script & Storyboard]
@@ -54,9 +55,9 @@ flowchart TB
         A2 --> A3[Audio Mastering: -14 LUFS + BGM Ducking + Synced SFX]
     end
 
-    subgraph S5["5. 4K 60FPS GPU Rendering Engine"]
+    subgraph S5["5. GPU Rendering Engine - 1440p60 launch, 4K60 post-YPP"]
         R1[Scene Splitter: 25-45 Atomic Scenes] --> R2[Parallel GPU Render Workers: ManimGL / ModernGL + Pre-Baked Layers]
-        R2 --> R3[Direct Pipe -> FFmpeg NVENC HEVC/H.264 4K60]
+        R2 --> R3[Direct Pipe -> FFmpeg NVENC, HEVC/H.264]
         R3 --> R4[Concat Demuxer + Master Mux]
     end
 
@@ -81,19 +82,26 @@ flowchart TB
     P1 --> M1
 ```
 
+> **Preset note.** The table below is the **post-YPP 4K60** preset. The launch preset is 1440p60 (`D-12`), and its per-episode GPU
+> budget — 10.8–19.6 GPU-minutes, i.e. 5.4–9.8 GPU-hours a month at 30 episodes — is derived in
+> [`SYSTEM_DESIGN.md`](SYSTEM_DESIGN.md) §7 and metered in `BASELINE.md` §3.
+
 ### Pipeline Execution SLA (Target per 12–16 Min 4K60 Video)
 
 | Stage | Execution Time | Compute Target | Idempotency Key |
 | :--- | :---: | :--- | :--- |
 | 1. Data Ingestion & `DataBrief` | 15–45 sec | CPU | `episode_id + dataset_snapshot_hash` |
-| 2. Script + SceneGraph + Fact Audit | 30–60 sec | Claude API | `episode_id + brief_hash + prompt_v` |
+| 2. Script + SceneGraph + Fact Audit | 30–60 sec | LLM API (`D-07`) | `episode_id + brief_hash + prompt_v` |
 | 3. GPU TTS + Word Alignment | 2–4 min | GPU | `scene_id + narration_text_hash` |
 | 4. Parallel 4K60 Scene Rendering | 20–35 min | GPU + Multi-CPU | `scene_id + scene_spec_hash + audio_dur` |
 | 5. Mastering, QC & Thumbnails | 3–5 min | GPU (NVENC) | `episode_id + all_scene_hashes` |
 | 6. Localization & Resumable Upload | 3–8 min | Network | `episode_id + platform` |
-| **Total End-to-End** | **~30–50 min** | **Single GPU VPS** | **Full crash-resume at any scene** |
+| **Total End-to-End** | **~29–54 min** | **Single GPU VPS** | **Full crash-resume at any scene** |
 
 ---
+
+> The module map below predates the readiness contract. [`SYSTEM_DESIGN.md`](SYSTEM_DESIGN.md) §3 is the authoritative
+> module/layer design and §4 the contract set; where the two disagree about structure, `SYSTEM_DESIGN.md` decides.
 
 ## 3. Module-by-Module Deep Technical Design
 
@@ -139,7 +147,7 @@ Eliminates LLM hallucinations permanently by treating economic data like a finan
 
 ---
 
-### Module 3: Narrative & Retention Script Engine (Claude API)
+### Module 3: Narrative & Retention Script Engine (front-tier LLM, `D-07`)
 Transforms raw `DataBrief.json` into a **10–18 minute high-retention documentary** (1,600–2,700 words at ~155 WPM).
 
 * **Model & Cost Optimization:**
@@ -177,7 +185,7 @@ Documentary authority lives or dies on audio quality and frame-accurate synchron
 
 ---
 
-### Module 5: 4K 60FPS GPU Rendering Engine (The Core Technical Differentiator)
+### Module 5: GPU Rendering Engine (The Core Technical Differentiator) — 1440p60 at launch, 4K60 behind `REN-10`
 
 #### Solving the 4K 60FPS Performance Bottleneck
 
@@ -218,7 +226,7 @@ A 15-minute 4K60 video contains **54,000 frames** (`3840 × 2160`). Naive Manim 
 Zero broken videos ever reach YouTube.
 
 * **Automated QC Suite (`src/qa/validator.py`):**
-  * `ffprobe` stream audit: confirms exact `3840×2160`, `60.00 fps`, `yuv420p`, `48kHz stereo`, duration matches narration ±150ms.
+  * `ffprobe` stream audit: confirms the **active preset's raster** — `2560×1440` at launch, `3840×2160` behind `REN-10` (`D-12`) — at `60.00 fps`, `yuv420p`, `48kHz stereo`, with duration matching narration ±150ms. The raster is read from `config/settings.yaml`, never hard-coded, so a downgrade to 1080p30 (`A12`) cannot fail its own QC.
   * `blackdetect` / `freezedetect`: flags unintended black frames (>0.3s) or frozen frames (>4s).
   * Audio QC: verifies integrated loudness `-14 ± 0.5 LUFS`, true peak `≤ -1.0 dBTP`, no dead silence >2.5s.
   * Safe-zone & text-overlap check: automated bounding-box collision linter on scene layouts (prevents labels colliding on mobile screens).
@@ -278,52 +286,80 @@ Protecting the channel asset is mission-critical when relying on 100% platform r
 
 ---
 
-## 4. Infrastructure & ~$100/Month Unit Economics
+## 4. Deployment: one topology, one ledger
 
-Two proven deployment topologies that respect the **~$100/month** constraint:
+Two things used to live here and only one of them should: the **shape** of the deployment, and a **table of dollar line items** that
+was restated in six documents and agreed with none of them. The shape belongs in the architecture. The money has one home —
+[`COST_REVIEW.md`](COST_REVIEW.md) §1 — because `R23` makes a figure restated in two places a defect waiting for a reader, and
+`D-20` reconciles the three numbers that were all being called "the cap".
 
-### Topology A (Locked Plan): Always-On CPU Control Plane + On-Demand RTX 4090 (~$85–$100/mo)
-*This is the infrastructure the strategy thread locked: Hetzner CPX41 always on, RTX 4090 rented for ~2 h/day of GPU work.*
+### Topology A — the only deployed topology
 
-| Component | Specification / Provider | Est. Monthly Cost |
-| :--- | :--- | :---: |
-| **Control Plane VPS** | Hetzner CPX41 (8 vCPU, 16 GB RAM, 240 GB NVMe) — cron, SQLite, FastMCP data server, Python scripts, RSS parser, uploader | $27 |
-| **On-Demand GPU Worker** | RunPod / Vast.ai RTX 4090 (24 GB) provisioned by API for ~2 h/day (≈60 h/mo) — TTS, alignment, 1440p60 render — **provisioned as a ceiling; billed per episode** (`D-13`, `BASELINE.md` §3): the SLA implies 5.4–9.8 GPU-hours a month at the launch preset, i.e. $2.18–$3.91 of cost, so the line below is the cap and not the forecast | $20–35 |
-| **Script LLM (front-tier model + caching)** | ~30 scripts + scene graphs + de/fr/ja metadata; a cost of ~$0.15–$0.30 per video with the audit retries | $10 |
-| **Voiceover** | Self-hosted MeloTTS / Kokoro on the GPU worker, Azure Neural fallback | $5 |
-| **Economic Data APIs** | World Bank, FRED, OECD, IMF, OWID, DBnomics, UN Data | $0 |
-| **Storage** | Hetzner Volume / Backblaze B2 / Cloudflare R2 — 500 GB masters + backups | $5 |
-| **Music/SFX Licenses & Domain** | YouTube Audio Library / Pixabay + channel domain & email | $10 |
-| **Buffer / Retries / Tests** | Re-renders, A/B tests, extra GPU hours | $8 |
-| **TOTAL** | **Full 30-video/month 4K60 media factory** | **~$85–100/month** |
+| Component | Deployed | Why this shape |
+| :--- | :--- | :--- |
+| **Control plane** | Hetzner **CPX31** (4 vCPU, 8 GB, 160 GB NVMe) | cron, SQLite, uploads (network-bound), the FastMCP data server and a thumbnail burst. The heavy CPU job — QC on a 1.7 GB master — runs on the GPU worker, which is already paid for that minute (`COST_REVIEW.md` L1). **CPX41 is the reservation ceiling, not the deployed box:** if `ANA-07` telemetry shows QC contention, the difference goes back |
+| **GPU worker** | on-demand RTX 4090 provisioned by API at up to **2 h/day (≈60 h/mo) of provisioned window**, **$20–35/month of cost as a cap** | 5.4–9.8 GPU-hours a month at 30 episodes (`SYSTEM_DESIGN.md` §7), billed per episode and never per hour reserved (`D-13`) |
+| **Worker contract** | stateless: job spec in, content-addressed artifacts out, **no database, no OAuth token** | `SYSTEM_DESIGN.md` A6/A7. A destroyed worker loses nothing and never holds the one credential that is expensive to re-mint |
+| **Storage** | Cloudflare **R2**, tiered: masters 90 days, the fact record forever | `SYSTEM_DESIGN.md` §8; 393 GB at month 36. Self-hosted MinIO costs **$18.86/month of cost** for the same tier against R2's **$5.89** (`OSS_REVIEW.md` §6), and Backblaze B2 is rejected in `COST_REVIEW.md` §3 |
+| **State residency** | SQLite, the OAuth refresh token and the licence ledger live **only** here | `R22`: a free tier may hold a copy — of the T1 record, of the database backup — never the only copy and never a credential |
+| **Secrets** | `.env` on the control plane; the worker receives short-lived, scoped job tokens | `INF-03`; nothing long-lived is ever written into an image |
 
-### Topology B (Fallback): Single Always-On GPU VPS (~$85–$105/mo)
-*One persistent Linux GPU box running everything locally — no provisioning scripts, simpler DevOps, but a slower GPU than an on-demand 4090.*
+**The three numbers, named once** (`D-20`) — they were previously all called "the cap", which is how a $54.28 headroom figure ended up
+sitting in a sentence about a $77 ceiling:
 
-| Component | Specification / Provider | Est. Monthly Cost |
-| :--- | :--- | :---: |
-| **Single GPU VPS** | Vast.ai / TensorDock / Genesis Cloud dedicated RTX 3060/4060 or RTX A4000 (8 vCPU, 32 GB RAM, 300 GB NVMe) | $65–$85 |
-| **Claude API + R2 Storage + Misc** | Same stack as Topology A | $20–$25 |
-| **TOTAL** | **Single-Box Always-On Pipeline** | **~$85–$110/month** |
+| Quantity | Value | Meaning |
+| :--- | :---: | :--- |
+| **Envelope** | $100/month of cost | the pre-revenue risk ceiling in §1 and `R21`. It does not move when a box is resized |
+| **Reservation** | **$65/month of cost** after L1 — CPX31 $15 + GPU $35 + storage $5 + LLM $10 | the sum of the four line caps for the *deployed* box. It was $77 with CPX41 |
+| **Meter** | **$21.79–$27.32/month of cost** at 30 episodes; $31.90–$45.72 at 75 | what is actually spent, after the neutral cuts in `COST_REVIEW.md` §2 |
 
-> **Recommendation:** Start Day 1 on **Topology A** — it is the locked plan (Hetzner CPX41 control plane + on-demand RTX 4090, ~2 h/day). Topology B is the fallback if one box matters more than render speed. Both stay under the ~$100/month cap (₹8,500/month).
+So headroom is **$19.28/month of cost** against the reservation at full cadence and **$54.28** against the envelope. Every one of
+those figures is derived in `COST_REVIEW.md`; none is restated as a table here.
 
----
+### Topology B — rejected: one always-on GPU box
+
+| Reading | Value |
+| :--- | :---: |
+| GPU hours bought per month by an always-on box | 720 |
+| GPU hours this pipeline uses at 30 episodes | 5.4–9.8 |
+| Share of the paid-for box that is idle | **98.6–99.3%** |
+| Cost per GPU-hour, always-on box at $65–85/month | $8.67–$12.04 |
+| Cost per GPU-hour, metered 4090 | $0.40 |
+
+An always-on box pays for 720 hours to use between five and ten. Per GPU-hour it is **22–30×** the metered worker, and it buys a
+*slower* GPU for the privilege. It also contradicts A6/A7: a persistent GPU host carrying the database and the refresh token is the
+exact configuration the design exists to avoid. **Rejected** (`D-21`). Its single advantage — one box to administer — is not worth
+98% idle silicon when the control plane is already the only box with state.
 
 ## 5. Target Codebase Directory Structure
+
+> **Structure is owned by [`SYSTEM_DESIGN.md`](SYSTEM_DESIGN.md) §3** (layers and the dependency rule) — the tree below is the
+> repository view of that design and adds the two layers it requires: `interfaces/` (CLI, cron, approval bot) and `infra/`
+> (provisioning and cost reservation, which `D-13` and `INF-08` demand and the previous tree omitted).
 
 ```text
 youtube/
 ├── README.md
+├── AGENTS.md                      # Model-agnostic operating instructions
+├── pyproject.toml                 # package `factory`, pinned deps, one console script
 ├── docs/
 │   ├── ARCHITECTURE.md            # This system architecture blueprint
-│   ├── DECISIONS.md               # Decision record: the 9 operating calls made before code
+│   ├── SYSTEM_DESIGN.md           # Layers, contracts, storage tiers (structure wins ties)
+│   ├── DECISIONS.md               # Decision record: D-01…D-21
+│   ├── BASELINE.md                # Tiers, bands, rules R1–R23
 │   ├── TRACKER.md                 # Complete item-by-item implementation checklist
-│   └── SPRINT_30_DAYS.md          # 30 Videos in 30 Days production & topic tracker
+│   ├── COST_REVIEW.md             # The deployment ledger of record (R23)
+│   └── SPRINT_30_DAYS.md          # Capacity-led production & topic sequence (D-16)
 ├── tracker/
 │   └── items.json                 # Machine-readable master tracker database
 ├── scripts/
-│   └── track.py                   # CLI tool to view, filter & update tracker items
+│   ├── track.py                   # CLI tool to view, filter & update tracker items
+│   └── check_*.py                 # Doc-invariant checks, run by CI
+├── infra/
+│   ├── provision_gpu.py           # On-demand 4090 lifecycle + teardown guarantees (D-13)
+│   ├── cost_reservation.py        # Per-episode and per-provider caps before any paid call (INF-08)
+│   ├── backup.py                  # restic → R2 + the Oracle bucket as a third copy (R22)
+│   └── systemd/                   # cron units for the control plane
 ├── config/
 │   ├── settings.yaml              # Pipeline settings, render presets, upload schedule
 │   ├── models.yaml                # LLM registry: capability flags, cost, fallback order (D-07)
@@ -344,6 +380,7 @@ youtube/
 │   ├── schema.sql                 # Production schema (rss_items, videos, ats_snapshots, ...)
 │   └── episodes/                  # Per-episode artifacts (brief, script, audio, scenes, master)
 └── src/
+    ├── interfaces/                # CLI (`python -m factory`), cron entry points, approval bot
     ├── orchestrator/              # DAG state machine, resumable runner, worker manager
     ├── topics/                    # YouTube outlier scraper, CPM scorer, editorial queue
     ├── data/
@@ -369,7 +406,7 @@ youtube/
     │   ├── validator.py           # ffprobe, black/freeze/silence/loudness/overlap lint
     │   └── approval_bot.py        # Telegram/Discord mobile review & approval workflow
     ├── publish/
-    │   ├── localizer.py           # ES, PT, HI, AR metadata & SRT translation
+    │   ├── localizer.py           # de/fr/ja metadata (D-05); es-419/pt-BR/hi captions only
     │   ├── youtube.py             # YouTube Data API v3 uploader + localizations + chapters
     │   └── facebook.py            # FB cut generator (burned captions) + Graph API uploader
     └── analytics/

@@ -15,9 +15,9 @@ Checked by `python3 scripts/check_baseline.py` (wired into `scripts/check_docs.p
 
 | Input | Symbol | Used as | Band | Tier | Derivation or retirement |
 | :--- | :--- | :--- | :--- | :---: | :--- |
-| Published episodes | — | 0 | 0 | **M** | `tracker/items.json`: 62/62 items `todo` |
+| Published episodes | — | 0 | 0 | **M** | `tracker/items.json`: no publish-stage item is `done` |
 | Revenue earned | — | $0 | $0 | **M** | no channel exists (`CMP-01` todo) |
-| Plan effort | — | 170.5h | 170.5h | **M** | sum of `effort_hours` over 62 items |
+| Plan effort | — | 186.5h | 186.5h | **M** | sum of `effort_hours` over 69 items |
 | Docs arithmetic | — | all checks green | 7 check scripts | **M** | `check_docs.py` runs the band and decision checks on every push (the count is deliberately not written here: it drifts) |
 | Views per video per day | v | 61 | 22–94 | **D** | the plan's own projection rows: 10,000/450 = 22 … 170,000/1,800 = 94; projected, not measured. Retired by `ANA-01` |
 | Ad-side RPM | **RPM_ad** | $10.50 | $6.24–$12.48 | **D** | the plan's stated total-RPM band is $8–$16; at a 78% ad share the ad-side band is 0.78 × that. $10.50 sits at the **68th percentile**, so the base is *not* conservative. Retired by the AdSense report |
@@ -173,10 +173,13 @@ screens, series structure and the `PUB-04` session bridge move it, whereas v is 
 
 | Work | Load |
 | :--- | :--- |
-| Review at 2–4h per episode, 30 episodes a month | 60–120h of labour per month |
-| The sprint at 1/day (`D-16` sets its length) | 2–4h per day of review, on top of |
-| 170.5h of build across 45 days | 3.8h per day |
-| **Sustained total** | **5.8–7.8h per day for 45 days, no days off** |
+| Build, every scheduled item (`tracker/items.json`) | **186.5h** |
+| Review at 2–4h per episode, 30 episodes | 60–120h |
+| **Total to the first 30 episodes** | **246.5–306.5h** |
+| Read against the 8h/day profile | 31–38 days, no days off |
+| Read against the 5h/day profile | 49–61 days |
+| Read against the 3h/day profile | 82–102 days |
+| Read against the **retired** 45-day window | **5.5–6.8h per day** before a single retry |
 
 `D-01` put the first hire at the cadence ramp (month 10). The review load starts on **Day 4**. Every other constraint in this plan
 — GPU time, LLM tokens, render throughput — was modelled to the minute; the one resource that cannot be bought back is the
@@ -231,6 +234,11 @@ rule is to seed a second channel — even a small one — before the library is 
 | **R18** | month 6 | channel-loss recovery drill | never rehearsed | run the restore: rebuild one episode end to end from the R2 archive (`INF-04`) and the frozen snapshots alone. A second channel is the expensive insurance and it competes with focus; a rehearsed restore is the cheap one, and it is the only version that survives a strike |
 | **R19** | Day 1 | available hours per day | 3 / 5 / 8 | the sprint calendar is set by the profile table in `SPRINT_30_DAYS.md`; every later date derives from it. Nobody negotiates the calendar again |
 | **R20** | YPP approval + 90 days | `RPM_ad` and ad coverage together | `RPM_ad` ≥ **$7.11** and coverage ≥ 0.80 | **scale**: cadence goes to 60–75/month and the hire becomes permanent. $7.11 is the derived break-even, not a round number: the goal needs 2,700 videos in 36 months at 75/month, and the library requirement scales as 1/`RPM_ad` from 1,827 at $10.50, so 1,827 × 10.50 / 2,700 = $7.11. At the band floor ($6.24) the goal needs **3,074 videos = 41 months at 75/month** — the floor is not a viable business on this timetable. Below $7.11 or coverage under 0.70, **switch strategy**: hold at 30/month and spend the marginal hour on editorial quality, not volume — the commodity bet and the $10.50 RPM bet cannot both be true (`D-17`) |
+| **R21** | YPP approval | "can we cut cost further" | any time after approval | **stop optimising, start buying views.** Infra is 0.14–0.18% of the revenue it enables (after the neutral cuts in `COST_REVIEW.md` §2: $21.79–$27.32/month of cost), so the next $50/month of cost goes to quality — voice, thumbnail variants, a bigger GPU, a faster control plane — not to saving $5. Before approval the $100/month **envelope** stands, because pre-revenue spend is risk capital with no offsetting revenue |
+| **R22** | any time | where the control plane's state lives | a free tier holds the **only** copy of SQLite, the OAuth refresh token or the licence ledger | **move it to a paid host.** A free tier may hold a copy — of the T1 record, of the database backup, of a reproducible build — but never the only copy and never a credential that cannot be rotated in a minute. Oracle Always Free is the worked case (`FREE_TIER_REVIEW.md`): its idle test reclaims an instance whose 95th-percentile CPU stays under 20%, and this control plane's duty cycle is 1.5–3.8%, so it would be reclaimed on schedule |
+| **R23** | any time | any document that states a cost figure | the figure appears in more than one document, or "the cap" is used for more than one ceiling | **delete the copy, keep a pointer.** The ledger of record is `COST_REVIEW.md` §1; the topology is `ARCHITECTURE.md` §4; the three ceilings are named there (envelope $100/month of cost, reservation $65/month of cost after L1, meter $21.79–$27.32/month of cost). Six documents previously carried three different totals for the same stack, and `COST_REVIEW.md` §2's "$54.28 of headroom under the cap" was correct against the envelope and wrong against the cap it sat under (`D-20`) |
+| **R24** | every publish | publish quota consumed by one episode | **> 3,050 general units per episode**, or any episode that would take the day past **10,000** | **stop — never retry.** `videos.insert` is 1 call from its own 100/day bucket; the cost is the metadata around it — 7 caption tracks at 400 (2,800), 3 thumbnail sets at 50, a playlist add and a localized update at 50 each. That is **3.27 episodes/day** on the general bucket, and the plan's 2.5/day (75 episodes/month) uses **76%** of it, so an eighth language (400 units) or a retry storm takes the day past the ceiling. Key the quota day on **midnight Pacific**, not `A9`'s UTC clock, and treat 403 `quotaExceeded` as a stop signal: a retry spends units and cannot succeed (`PRE_FREEZE_GATE.md` §5) |
+| **R25** | at mint, and daily | the YouTube credential's life | `refresh_token_expires_in` present at mint, or any `invalid_grant` on the daily canary | **stop publishing and re-consent by hand.** A present expiry field means the project is on a `Testing` clock (7 days) — fix the user type, not the code (`D-22`, `OAUTH_DESIGN.md`). Never re-consent from code: minting past the 100-live-token cap silently revokes the working token, and `/revoke` on one grant has been observed to kill all of them. Re-consent is a runbook step, and its worst case is one missed slot, not a lost channel |
 
 ---
 
@@ -257,7 +265,7 @@ that **a threshold is a derived quantity, not a round number**. Every one below 
 
 **What survived the same audit unchanged**, so the pass was not just fault-finding: the exact Mann–Whitney table (all four rows
 reproduce, including 23-of-25 at U ≤ 2), the five-vs-five power conclusion, the capacity profiles (76.8–96.8 / 46.1–58.1 /
-28.8–36.3 days), the `v` × `RPM_ad` grid identity, the 68th-percentile band read, the 170.5h effort chain, and the GPU
+28.8–36.3 days), the `v` × `RPM_ad` grid identity, the 68th-percentile band read, the 186.5h effort chain, and the GPU
 6–11x ceiling. Those are now asserted in `check_baseline.py` alongside the corrections, so a threshold cannot drift back.
 
 **The pattern worth remembering.** Every defect in this section is the same defect: **a number that looked reasonable in a
@@ -265,3 +273,27 @@ sentence and was never divided by anything.** The register's arithmetic was audi
 were. Rule `R12` is what makes that dangerous — the rule wins — so a wrong threshold cannot be argued with at the moment it
 fires, only pre-empted. That is why the fix is structural: `check_baseline.py` now re-derives each threshold from the same
 constants the forecast uses, and a rule whose number does not reproduce is a test failure rather than a matter of opinion.
+
+---
+
+## 10. Round 5 — the documents were demanding work the tracker never scheduled
+
+Rounds 2–4 audited numbers, then thresholds. This round audited the **link between the documents and the schedule**, which is the
+only one that had never been checked: a claim in a document is free, an item in the tracker costs hours, and every prior audit
+compared documents with documents.
+
+| # | Finding | The number | Correction |
+| :---: | :--- | :--- | :--- |
+| 1 | `IMPLEMENTATION_READINESS.md` §9 lists **13 controls** and says an unscheduled control "is not scheduled work" — **9 of the 13 had no tracker item**, named only inside `VAL-01`'s acceptance criteria, which is the last item in the plan | 9 controls, **16.0h** of work that did not exist in any estimate | `INF-06`–`INF-09`, `ORC-03`, `CMP-06`, `ANA-07` added (`D-19`); 62 → **69 items**, 170.5h → **186.5h** |
+| 2 | `R18` demands a rehearsed channel-loss restore drill and **no item performed one** — a rule with no work behind it, which is the exact failure the readiness contract warns about | 1 rule, 0 items | `INF-09` (2h), acceptance criteria tied to `R18` |
+| 3 | The readiness document's headline section claimed `VAL-01` "is currently displayed as unblocked" — it had already been fixed and carries **12 dependencies** | 12 deps, 0 in `track.py next` | §1 corrected to name the tracker as the authority; `check_readiness.py` fails if `VAL-01` becomes reachable again |
+| 4 | `README.md` advertised "**2-3 videos/day throughput**" as one of the seven multipliers, contradicting `D-17` and readiness §7.2 ("do not encode two or three videos per day as a promise") — and `D-16`'s capacity table was **not machine-checked**, so it drifted the moment items were added | 3 documents, 1 promise | README corrected to "capacity-led throughput as a hypothesis"; `check_readiness.py` re-derives **82–102 / 49–61 / 31–38 days** from the live 186.5h |
+
+**The consequence, stated plainly.** The plan is now **9.4% more work and no more revenue** than it was this morning. That is the
+correct direction: the previous rounds made the forecast harder to be wrong about, and this one makes the *build* harder to be
+incomplete about. `VAL-01` can no longer be run against a factory that has no artifact store, no replay command, no cost cap and
+no licence ledger — because those are now dependencies with acceptance criteria instead of sentences in a handoff document.
+
+**The pattern, one level up from §9.** Every defect here is a **document that promises something the schedule does not pay for**.
+The register caught it the same way as before: by requiring every claim to resolve to an artefact — this time a tracker ID rather
+than a hash. `check_readiness.py` (67 assertions) is that requirement, and it is now part of `check_docs.py`.

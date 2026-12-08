@@ -1,0 +1,53 @@
+# REN-01 — Documentary visual style guide.
+#
+# Verified at the 1440p60 launch raster (2560×1440 @ 60 fps) and the 360 px
+# mobile preview. All pixel values are authored at 1440p60 and scaled down for
+# preview; nothing here is hard-coded into the renderer — presets live in
+# ``src/factory/contracts/render.py`` and are cross-checked by ``RenderSpec``.
+version: "1.0"
+
+# Launch preset (D-12). 4K60 is a separate preset behind REN-10, never a rewrite.
+preset: "1440p60"
+raster:
+  width: 2560
+  height: 1440
+  fps: 60
+
+# Mobile preview target: downscale of the 1440p60 raster for feed-legibility QC.
+mobile_preview_px: 360
+
+# Documentary palette (dark-slate first, high-contrast data overlays).
+palette:
+  background: "#0b1021"   # dark slate canvas
+  surface: "#111827"      # card / panel backgrounds
+  primary: "#ffffff"      # titles, key figures
+  text: "#e5e7eb"         # body copy
+  accent: "#22d3ee"       # highlights, rank badges
+  accent_secondary: "#a78bfa"
+  danger: "#ef4444"       # reversals, declines
+  ok: "#22c55e"           # growth, on-track
+  muted: "#6b7280"        # footers, captions
+
+# Typography — pinned font files live in assets/fonts/ (Inter, JetBrains Mono).
+typography:
+  sans: "Inter"
+  mono: "JetBrains Mono"
+  title_size_px: 48
+  body_size_px: 24
+  caption_size_px: 18
+  line_height: 1.4
+
+# Safe margins: text and data never closer than this to the frame edge.
+# 1440p60 values; scaled proportionally for the 360 px mobile preview.
+safe_margins_px:
+  horizontal: 96
+  vertical: 54
+
+# Animation curves shared by every template.
+animation:
+  ease: "cubic-bezier(0.4, 0, 0.2, 1)"
+  bar_race_duration_s: 2.5
+  map_zoom_duration_s: 3.0
+
+# Source footer rendered at the bottom of every data scene.
+source_footer_template: "Source: {source} · {period} · {license}"

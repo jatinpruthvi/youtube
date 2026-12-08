@@ -9,7 +9,7 @@ Universal, model-agnostic operating instructions for **all AI coding models and 
 ## 1. Mission & Non-Negotiable Constraints
 
 * **Mission:** Build an AI-powered, automated data documentary factory generating **$1,500–$2,000/day ($45k–$60k/month) of profit** from pure platform ad revenue (YouTube AdSense + Facebook In-Stream) within 24–36 months.
-* **Budget Cap:** **~$100/month** — Hetzner CPX41 control plane always on plus an on-demand RTX 4090 worker for ~2 h/day (single-GPU VPS as fallback) — zero unnecessary paid SaaS, prompt-cached front-tier LLM script generation through a provider-agnostic adapter with a registry fallback (`docs/DECISIONS.md` D-07), free public economic APIs, self-hosted MeloTTS/Kokoro.
+* **Budget Cap:** **~$100/month of cost** as an *envelope* — Hetzner **CPX31** control plane always on plus an on-demand RTX 4090 worker for ~2 h/day. An always-on GPU box is **rejected** (`D-21`): 98.6–99.3% idle at 22–30× the metered cost per GPU-hour. The reservation, the meter and the cap vocabulary live in `docs/COST_REVIEW.md` + `docs/ARCHITECTURE.md` §4 (`D-20`, `R23`) — never restate a cost total in another document — zero unnecessary paid SaaS, prompt-cached front-tier LLM script generation through a provider-agnostic adapter with a registry fallback (`docs/DECISIONS.md` D-07), free public economic APIs, self-hosted MeloTTS/Kokoro.
 * **Fact Grounding:** **0% hallucination tolerance.** Every number spoken or rendered must trace back to a frozen snapshot row in the SQLite warehouse, fetched from World Bank, FRED, OECD, IMF, OWID, DBnomics or UN Data through the FastMCP server, and carried by a verified `DataBrief` Fact ID (`F001..Fxxx`).
 * **Output Standard:** 10–18 min · **1440p60 at launch** (`1080p30` fallback; **4K `3840×2160` 60FPS** is `REN-10`, gated behind YPP — `DECISIONS.md` D-12) · `-14 LUFS` · English-first + automated **de/fr/ja** metadata & SRTs (the revenue set, priced per market in `PPM_REVIEW.md` sec.0) + **es-419/pt-BR/hi** captions only (reach, no RPM claim) + eligibility-gated Facebook In-Stream cut.
 
@@ -21,15 +21,24 @@ Always consult these before planning or writing code:
 
 | File | Role |
 | :--- | :--- |
-| `docs/ARCHITECTURE.md` | Full system architecture, 10 module specs, 4K60 NVENC strategy, ~$100/mo unit economics (CPX41 + on-demand 4090) |
+| `docs/ARCHITECTURE.md` | Full system architecture, 10 module specs, resolution-independent NVENC strategy (1440p60 launch, 4K60 behind `REN-10`), and the deployed topology with its three named ceilings. Enforced by `scripts/check_arch.py` |
 | `docs/ARCHITECTURE_IMPROVEMENTS.md` | 20 architecture improvements and the AI/automation responsibility split |
+| `docs/SYSTEM_DESIGN.md` | Architect-level design: style decisions with rejected alternatives, layer/dependency rule, receiver topology, per-episode GPU budget, storage tiers, determinism, failure modes, A-G build sequence. Enforced by `scripts/check_design.py` |
 | `docs/IMPLEMENTATION_READINESS.md` | AI execution playbook, implementation sequencing, replay requirements, cost gates, and first-episode completion criteria |
 | `docs/AI_AUTOMATION_PLAYBOOK.md` | 20 view/profit improvements and their implementation loop |
 | `docs/COST_OPTIMIZATION.md` | 20 cost reductions and measured cost-saving controls |
-| `docs/DECISIONS.md` | Decision record D-01…D-18: capacity-led cadence, launch episode, query-shaped titles, tracker completeness, captions-before-metadata, Facebook eligibility gate, provider-neutral LLM layer, contracts/fixtures, provenance, views-per-video levers, concentrated editorial slate, 1440p60-at-launch, audio fact-audit, monetization constraints |
-| `docs/BASELINE.md` | Baseline register: every input tiered (measured / derived-with-band / unmeasured), the banded RPM and GPU corrections, the `v × RPM` library grid, the YPP and limited-ads findings, and the 20 pre-registered decision rules |
+| `docs/DECISIONS.md` | Decision record D-01…D-22: capacity-led cadence, launch episode, query-shaped titles, tracker completeness, captions-before-metadata, Facebook eligibility gate, provider-neutral LLM layer, contracts/fixtures, provenance, views-per-video levers, concentrated editorial slate, 1440p60-at-launch, audio fact-audit, monetization constraints |
+| `docs/ARCHITECTURE_AUDIT.md` | Round-11 architecture audit: twelve findings (two of them found by auditing the audit), which were reconciliation and which were structural, the always-on-GPU rejection, and the one question left open (the Postgres trigger). Enforced by `scripts/check_arch.py` |
+| `docs/ARCHITECTURE_FREEZE.md` | Architecture Freeze v1.0: what is frozen, what is open, the contract version rule and the change-control clause. Enforced by `scripts/check_freeze.py` |
+| `docs/OAUTH_DESIGN.md` | The credential in depth: seven-day `Testing` trap, `Personal` user type, headless mint, daily canary, failure taxonomy, recovery. Enforced by `scripts/check_oauth.py` |
+| `docs/PRE_FREEZE_GATE.md` | Pre-freeze gate: G1–G7, the seven-day OAuth token trap, the reversed private-lock, the derived publish quota and `R24`. Enforced by `scripts/check_gate.py` |
+| `docs/FREE_TIER_REVIEW.md` | Oracle Always Free review: quoted allowances, the idle-test duty-cycle arithmetic, fits, money, R22. Enforced by `scripts/check_freetier.py` |
+| `docs/OSS_REVIEW.md` | Open-source review: per-layer licences, the LLM split, self-hosting arithmetic, storage price comparison, licence obligations, rejected self-hosting. Enforced by `scripts/check_oss.py` |
+| `docs/COST_REVIEW.md` | **The deployment ledger of record** (`R23`): cap vs meter at 30 and 75 episodes, four neutral levers, six refused savings, the model line that breaches at scale, labour multiples, R21. Enforced by `scripts/check_cost.py` |
+| `docs/EARNINGS_MODEL.md` | The revenue identity, the four streams priced honestly, the month-by-month ladder, arrival months for every `v` x `RPM` combination, and the cash-vs-booked distinction. Enforced by `scripts/check_earnings.py` |
+| `docs/BASELINE.md` | Baseline register: every input tiered (measured / derived-with-band / unmeasured), the banded RPM and GPU corrections, the `v × RPM` library grid, the YPP and limited-ads findings, and the 25 pre-registered decision rules |
 | `docs/DECISION_AUDIT.md` | Per-decision audit: every figure in `DECISIONS.md` re-derived, plus the unmeasured inputs. `python3 scripts/check_decisions.py` is the check it reports on |
-| `docs/TRACKER.md` | Human-readable 62-item Master Track List across 12 tracks and 4 phases |
+| `docs/TRACKER.md` | Human-readable 69-item Master Track List across 12 tracks and 4 phases |
 | `docs/SPRINT_30_DAYS.md` | 30 Videos in 30 Days production schedule & 30 high-CPM episode specs |
 | `tracker/items.json` | Machine-readable task database (validated acyclic DAG) |
 
@@ -103,7 +112,7 @@ Installed in **`.roomodes`**, **`.roo/rules/rules.md`**, **`.roo/commands/commit
 
 ## 5. Engineering Quality Bar
 
-1. **Python 3.11+** with strict type hints and Pydantic v2 contracts across every pipeline boundary.
+1. **Python 3.12** with strict type hints and Pydantic v2 contracts across every pipeline boundary.
 2. **Offline Deterministic Tests:** Every `src/` module ships with `pytest` tests using local fixtures (no live external network calls in unit tests).
 3. **Zero Temp-PNG Bloat:** Pipe 4K60 raw RGB frames directly into FFmpeg NVENC (`hevc_nvenc` / `h264_nvenc`).
 4. **Never Hardcode Secrets:** All credentials (`ANTHROPIC_API_KEY`, `FRED_API_KEY`, Google OAuth, Telegram token, R2 keys) stay in `.env` (gitignored).
