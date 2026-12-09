@@ -18,7 +18,7 @@ from .base import BaseConnector
 class OECDConnector(BaseConnector):
     """Thin client for the OECD SDMX API (JSON form)."""
 
-    def __init__(self, **kwargs: object) -> None:
+    def __init__(self, **kwargs: Any) -> None:
         super().__init__("oecd", "https://sdmx.oecd.org/public/rest/data", **kwargs)
 
     def fetch_dataset(

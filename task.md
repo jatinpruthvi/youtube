@@ -6,7 +6,7 @@ Single source of truth for what has been built, what is blocked, and what remain
 
 - **Branch:** `arena/a8f36015-youtube` (branched from `main` @ `2458d30`)
 - **Latest commit:** `a9be073` Add blocker.md and task.md project tracking files
-- **Tests:** all pass (`PYTHONPATH=src .venv/bin/python -m pytest`, 256 test functions)
+- **Tests:** all pass (`PYTHONPATH=src .venv/bin/python -m pytest`, 257 test functions)
 - **Doc checks:** ALL PASS (18 checks via `scripts/check_docs.py`)
 - **Consistency:** OK (`scripts/check_consistency.py`, 69 items / 186.5h)
 - **Working tree:** clean
@@ -79,7 +79,7 @@ See `blocker.md` for the full dependency matrix and sandbox limitations (Python 
 ## Recommended next steps (in order)
 
 1. **If cloud access becomes available:** start with INF-01 (Hetzner GPU worker), then REN-02 (parallel scene render workers).
-2. **If staying local-only:** the pipeline is feature-complete through SceneGraph + thumbnails + policy gate. Consider adding a CLI entry point that wires ScriptGenerator → FactAuditor → RetentionLinter → ThumbnailFactory → PolicyGate into a single `factory render-episode` command.
+2. **If staying local-only:** the pipeline is feature-complete through SceneGraph + thumbnails + policy gate. `factory render-episode` now runs FactAuditor → RetentionLinter → ThumbnailFactory → PolicyGate over a recorded SceneGraph in one command; the script step still needs a paid model.
 
 ## Key files
 

@@ -54,17 +54,21 @@ src/factory/
 ├── data/schema.sql  production warehouse schema: 11 tables, WAL, FK, idempotent (DAT-01)
 └── data/            SQLite warehouse (production.db), schema.sql, episode artifacts
 └── interfaces/    `factory doctor`, `factory budget` — the checks a cron job runs
-tests/             222 tests: fixtures, the dependency rule, the seven-day clock, the ledger, telemetry, the store, the warehouse schema, connectors, editorial queue, normalizer, miner, demand gate, analyzer, MCP server, topic scorer
+tests/             257 test functions: fixtures, the dependency rule, the seven-day clock, the ledger, telemetry, the store, the warehouse schema, connectors, editorial queue, normalizer, miner, demand gate, analyzer, MCP server, topic scorer
 ```
 
 ```bash
-python -m pytest                          # 102 passed
+python -m pytest                          # the full suite (257 test functions)
 PYTHONPATH=src python -m factory doctor   # exit 2 + the name of every missing variable
 PYTHONPATH=src python -m factory budget   # caps, today's spend, open holds
 PYTHONPATH=src python -m factory telemetry # today's costs by category
 PYTHONPATH=src python -m factory restore-smoke   # migrate, back up, delete, restore, verify (INF-07)
+PYTHONPATH=src python -m factory render-episode  # audit, pacing, thumbnails, policy gate (no MP4 yet)
 python3 scripts/gen_contract_fixtures.py  # regenerate the golden fixtures
+python3 scripts/gen_audio_assets.py       # write the placeholder BGM/SFX WAVs (gitignored)
 python3 scripts/check_docs.py             # 18 documentation checks
+python3 scripts/check_test_counts.py      # every stated test count matches the suite
+ruff check . && mypy                      # lint and types (the quality workflow)
 ```
 
 Requires Python 3.12 (CI: `.github/workflows/contracts.yml`).

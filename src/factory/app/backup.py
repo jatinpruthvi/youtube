@@ -55,8 +55,8 @@ class Manifest:
             return cls(
                 db_name=str(payload["db_name"]),
                 sha256=str(payload["sha256"]),
-                size_bytes=int(payload["size_bytes"]),  # type: ignore[arg-type]
-                schema_version=int(payload["schema_version"]),  # type: ignore[arg-type]
+                size_bytes=int(str(payload["size_bytes"])),
+                schema_version=int(str(payload["schema_version"])),
                 created_at=str(payload["created_at"]),
             )
         except (KeyError, TypeError, ValueError) as exc:

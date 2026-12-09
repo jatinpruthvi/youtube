@@ -8,7 +8,7 @@
           "facts": [
             "F001"
           ],
-          "narration": "Switzerland reaches the top of the table at eighty-two thousand dollars.",
+          "narration": "Switzerland looks ordinary — but it reaches the top of the table.",
           "scene_id": "s01",
           "template": "BarChartRace"
         },
@@ -17,7 +17,7 @@
           "facts": [
             "F001"
           ],
-          "narration": "Switzerland reaches the top of the table at eighty-two thousand dollars.",
+          "narration": "Switzerland looks ordinary — but it reaches the top of the table.",
           "scene_id": "s02",
           "template": "WorldChoroplethMap"
         },
@@ -26,7 +26,7 @@
           "facts": [
             "F001"
           ],
-          "narration": "Switzerland reaches the top of the table at eighty-two thousand dollars.",
+          "narration": "Switzerland looks ordinary — but it reaches the top of the table.",
           "scene_id": "s03",
           "template": "SpotlightCountryCard"
         },
@@ -152,7 +152,7 @@
           "facts": [
             "F001"
           ],
-          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "narration": "The ranking reverses — but actually the middle hides it.",
           "scene_id": "s17",
           "template": "BarChartRace"
         },
@@ -269,7 +269,7 @@
           "facts": [
             "F001"
           ],
-          "narration": "Every act ends on a comparison the viewer can argue with.",
+          "narration": "Next episode: the same money in a colder country.",
           "scene_id": "s30",
           "template": "DistributionHistogram"
         }

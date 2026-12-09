@@ -42,11 +42,13 @@ def fact(fid: str = "F001") -> dict[str, Any]:
 
 
 def valid_payloads() -> dict[str, dict[str, Any]]:
-    def scene(sid: str, tmpl: str) -> dict[str, Any]:
+    def scene(sid: str, tmpl: str, narration: str = (
+        "Switzerland looks ordinary — but it reaches the top of the table."
+    )) -> dict[str, Any]:
         return {
             "scene_id": sid,
             "template": tmpl,
-            "narration": "Switzerland reaches the top of the table at eighty-two thousand dollars.",
+            "narration": narration,
             "facts": ["F001"],
             "duration_s": 20.0,
         }
@@ -72,10 +74,19 @@ def valid_payloads() -> dict[str, dict[str, Any]]:
                  "DistributionHistogram", "AnimatedBubbleScatter", "ChapterTitleCard",
                  "BarChartRace", "WorldChoroplethMap", "SpotlightCountryCard",
                  "DualSplitComparison", "HistoricalLineRace", "DistributionHistogram"]
+    # s17 sits at the 450s midpoint; s30 is the final scene. The pacing linter
+    # needs an inversion near the middle and a bridge in the last 10 seconds.
+    mid_narration = "The ranking reverses — but actually the middle hides it."
+    bridge_narration = "Next episode: the same money in a colder country."
     for i, tmpl in enumerate(templates, start=4):
+        narration = "Every act ends on a comparison the viewer can argue with."
+        if i == 17:
+            narration = mid_narration
+        elif i == 30:
+            narration = bridge_narration
         acts[0]["scenes"].append(
             {"scene_id": f"s{i:02d}", "template": tmpl,
-             "narration": "Every act ends on a comparison the viewer can argue with.",
+             "narration": narration,
              "facts": ["F001"], "duration_s": 30.0}
         )
 
@@ -119,6 +130,7 @@ def valid_payloads() -> dict[str, dict[str, Any]]:
                                    "DistributionHistogram", "ChapterTitleCard")},
             "asset_versions": {"flags": "2026.10", "geo": "ne-50m", "fonts": "inter-4.0"},
             "safe_zone_px": 96,
+            "source_footer": "Source: World Bank · 2026 · CC-BY-4.0",
         },
         "QCReport": {
             "episode_id": EP, "preset": "1440p60", "width": 2560, "height": 1440, "verdict": "pass",
@@ -218,25 +230,25 @@ def main() -> int:
         model = CONTRACTS[name].model_validate(payload)  # the valid fixture must parse
         assert model.schema_version == "1.0"
         with open(os.path.join(OUT, "valid", f"{name}.json"), "w", encoding="utf-8") as fh:
-            json.dump(payload, fh, indent=2, sort_keys=True)
+            json.dump(payload, fh, indent=2, sort_keys=True, ensure_ascii=False)
             fh.write("\n")
 
         expect, mutate = muts[name]
         broken = json.loads(json.dumps(payload))
         mutate(broken)
         with open(os.path.join(OUT, "invalid", f"{name}.json"), "w", encoding="utf-8") as fh:
-            json.dump(broken, fh, indent=2, sort_keys=True)
+            json.dump(broken, fh, indent=2, sort_keys=True, ensure_ascii=False)
             fh.write("\n")
         index[name] = {"expect": expect}
 
     with open(os.path.join(OUT, "index.json"), "w", encoding="utf-8") as fh:
-        json.dump(index, fh, indent=2, sort_keys=True)
+        json.dump(index, fh, indent=2, sort_keys=True, ensure_ascii=False)
         fh.write("\n")
 
     # one payload from the future, which must be refused on version alone
     future = dict(payloads["TopicBrief"], schema_version="2.0")
     with open(os.path.join(OUT, "invalid", "SchemaV2.json"), "w", encoding="utf-8") as fh:
-        json.dump(future, fh, indent=2, sort_keys=True)
+        json.dump(future, fh, indent=2, sort_keys=True, ensure_ascii=False)
         fh.write("\n")
 
     print(f"wrote {len(payloads)} valid + {len(payloads)} invalid fixtures + 1 version case to {OUT}")

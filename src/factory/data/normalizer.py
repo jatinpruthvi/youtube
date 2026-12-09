@@ -93,6 +93,7 @@ class DataNormalizer:
 
     # ---- country index ----------------------------------------------------
     def _load_country_index(self) -> None:
+        assert self._db is not None  # only reached when a database path was given
         with connect(self._db) as conn:
             rows = conn.execute(
                 "SELECT iso3, iso2, display_name, short_label, region, currency_code "

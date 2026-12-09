@@ -18,7 +18,7 @@ import os
 import time
 from enum import Enum
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import httpx
 
@@ -135,7 +135,10 @@ class BaseConnector:
         last_error: Exception | None = None
         for attempt in range(1, self.max_retries + 1):
             try:
-                resp = self._client.get(url, params=params, headers=headers)
+                # httpx takes scalar params; `object` is what the cassette layer stores.
+                resp = self._client.get(
+                    url, params=cast(dict[str, Any], params or {}), headers=headers
+                )
                 resp.raise_for_status()
                 body = resp.json()
                 self._cassette.write("GET", url, params, body)

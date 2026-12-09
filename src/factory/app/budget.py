@@ -28,7 +28,7 @@ import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Callable, Iterable, Sequence
+from typing import Callable, Iterable, NoReturn, Sequence
 
 from ..contracts.cost import Charge, CostEvent
 
@@ -367,7 +367,7 @@ class Budget:
             and month_spent + usd <= self._caps.reservation_usd + EPSILON
         )
 
-    def _raise_exceeded(self, usd: float) -> None:
+    def _raise_exceeded(self, usd: float) -> NoReturn:
         day, month = self._periods()
         day_spent = self.spent(day=day)
         month_spent = self.spent(month=month)

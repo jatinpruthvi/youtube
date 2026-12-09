@@ -18,7 +18,7 @@ from .base import BaseConnector, ConnectorError
 class FREDConnector(BaseConnector):
     """Thin client for the FRED API."""
 
-    def __init__(self, api_key: str | None = None, **kwargs: object) -> None:
+    def __init__(self, api_key: str | None = None, **kwargs: Any) -> None:
         self.api_key = api_key or os.environ.get("FRED_API_KEY", "")
         if not self.api_key:
             raise ConnectorError("FRED_API_KEY is required (set the env var or pass api_key)")
@@ -62,7 +62,7 @@ class FREDConnector(BaseConnector):
 
     def series_info(self, series_id: str) -> dict[str, Any] | None:
         """Metadata for one series, or ``None`` if it does not exist."""
-        params = {
+        params: dict[str, object] = {
             "api_key": self.api_key,
             "file_type": "json",
             "series_id": series_id,

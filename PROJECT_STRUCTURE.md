@@ -30,7 +30,7 @@ youtube/                          # Project root (git repository)
 │   ├── ...                       # Other docs at root (COST_REVIEW.md, EARNINGS_MODEL.md, etc.)
 │   └── TRACKER.md                # Generated from tracker/items.json
 ├── src/factory/                  # Python source code (main package)
-├── tests/                        # Test suite (256 test functions)
+├── tests/                        # Test suite (257 test functions)
 ├── config/                       # Configuration (models.yaml, prompts, style guide)
 ├── assets/                       # Static assets (audio, flags, fonts, geo, licenses)
 ├── data/                         # Data schema (schema.sql)

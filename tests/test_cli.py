@@ -64,6 +64,21 @@ def test_unknown_command_is_refused() -> None:
     assert main(["nope"]) == EXIT_CONFIG
 
 
+def test_render_episode_passes_every_gate_on_the_contract_fixtures(tmp_path: pathlib.Path) -> None:
+    from factory.interfaces.cli import render_episode
+
+    code, report = render_episode(output_dir=str(tmp_path))
+    assert code == EXIT_OK, report
+    assert report["ok"] is True
+    stages = report["stages"]
+    assert set(stages) == {"fact_audit", "retention_pacing", "thumbnails", "policy_gate"}
+    assert stages["fact_audit"]["ok"] is True
+    assert stages["retention_pacing"]["passed"] is True
+    assert stages["policy_gate"]["passed"] is True
+    assert len(stages["thumbnails"]["variants"]) == 3
+    assert (tmp_path / "episode_report.json").is_file()
+
+
 def test_budget_report_shows_caps_and_spend(tmp_path: pathlib.Path) -> None:
     from factory.interfaces.cli import budget_report
 

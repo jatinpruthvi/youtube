@@ -67,7 +67,7 @@ youtube/                          # Project root
 │   └── domain/                   # (planned) pure business logic, no I/O
 ├── tests/
 │   ├── fixtures/contracts/       # Valid/invalid JSON fixtures for 11 contracts
-│   ├── test_*.py                 # 256 test functions, all pass
+│   ├── test_*.py                 # 257 test functions, all pass
 │   └── conftest.py               # (planned) shared pytest fixtures
 ├── config/                       # models.yaml, prompts/, style_guide.yaml
 ├── assets/                       # audio/, flags/, fonts/, geo/, licenses.json

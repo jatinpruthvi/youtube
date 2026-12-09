@@ -12,9 +12,10 @@ Persistent state lives in the warehouse ``ats_snapshots`` table
 from __future__ import annotations
 
 import json
+from collections.abc import Mapping
 from datetime import date, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from factory.app.migrate import connect
 from factory.contracts.topic import WEIGHTS, ScoreComponents, TopicBrief
@@ -146,7 +147,7 @@ from dataclasses import dataclass  # noqa: E402
 import httpx  # noqa: E402
 
 
-def _miner_key(connector: str, method: str, url: str, params: dict[str, object]) -> str:
+def _miner_key(connector: str, method: str, url: str, params: Mapping[str, object]) -> str:
     payload = {"connector": connector, "method": method, "url": url, "params": params}
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()[:32]
 
@@ -172,7 +173,7 @@ class YouTubeAutocompleteMiner:
         self._cassette_dir = cassette_dir or (Path("tests/fixtures/cassettes"))
         self._client = httpx.Client(timeout=10.0)
 
-    def _cache_path(self, method: str, url: str, params: dict[str, object]) -> Path:
+    def _cache_path(self, method: str, url: str, params: Mapping[str, object]) -> Path:
         self._cassette_dir.mkdir(parents=True, exist_ok=True)
         return self._cassette_dir / f"{self.connector}_{_miner_key(self.connector, method, url, params)}.json"
 
@@ -238,7 +239,7 @@ class OutlierCompetitorMiner:
         self._cassette_dir = cassette_dir or (Path("tests/fixtures/cassettes"))
         self._client = httpx.Client(timeout=10.0)
 
-    def _cache_path(self, method: str, url: str, params: dict[str, object]) -> Path:
+    def _cache_path(self, method: str, url: str, params: Mapping[str, object]) -> Path:
         self._cassette_dir.mkdir(parents=True, exist_ok=True)
         return self._cassette_dir / f"{self.connector}_{_miner_key(self.connector, method, url, params)}.json"
 
@@ -251,7 +252,12 @@ class OutlierCompetitorMiner:
 
         In replay mode a missing cassette is a hard error.
         """
-        params = {"part": "snippet", "q": query, "maxResults": max_results, "type": "video"}
+        params: dict[str, object] = {
+            "part": "snippet",
+            "q": query,
+            "maxResults": max_results,
+            "type": "video",
+        }
         url = "https://www.googleapis.com/youtube/v3/search"
         cache = self._cache_path("GET", url, params)
         if cache.exists():
@@ -263,7 +269,7 @@ class OutlierCompetitorMiner:
                 f"(expected {cache}); run once with FACTORY_CASSETTE_MODE=record"
             )
         else:
-            resp = self._client.get(url, params=params)
+            resp = self._client.get(url, params=cast(dict[str, Any], params))
             resp.raise_for_status()
             payload = resp.json()
             items = payload.get("items", [])
@@ -459,10 +465,11 @@ class TopicScorer:
     # ---- hard filters ----------------------------------------------------
     def _source_verifiable(self, evidence: dict[str, object]) -> bool:
         """The topic must cite a measurable source with a value and a date."""
+        value = evidence.get("value")
         return bool(
             evidence.get("metric")
-            and isinstance(evidence.get("value"), (int, float))
-            and evidence.get("value", 0) > 0
+            and isinstance(value, (int, float))
+            and value > 0
             and evidence.get("source")
             and evidence.get("measured_at")
         )
@@ -564,7 +571,8 @@ class TopicScorer:
 
     @staticmethod
     def _demand_from_evidence(evidence: dict[str, object]) -> float:
-        value = float(evidence.get("value", 0))
+        raw = evidence.get("value")
+        value = float(raw) if isinstance(raw, (int, float)) else 0.0
         return min(1.0, value / 100000.0)
 
     @staticmethod

@@ -80,7 +80,7 @@ All pure-code, non-cloud items are complete:
 | AUD-04 | BGM + SFX asset library with license manifest | Done |
 | CMP-02 | Anti-demonetization policy checklist + citation/license manifest | Done (local manifest; YouTube gate needs CMP-01) |
 
-**Verification:** Full test suite (247 tests) passes; all 18 doc checks pass; `check_consistency.py` OK. Tracker: 27 done / 42 todo (of 69 total).
+**Verification:** Full test suite (257 test functions) passes; all 18 doc checks pass; `check_consistency.py` OK. Tracker: 27 done / 42 todo (of 69 total).
 
 ---
 

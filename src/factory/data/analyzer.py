@@ -33,12 +33,12 @@ class RankedStat:
     name: str
     value: float
     unit: str
-    obs_keys: list[tuple[str, str, int, str]]  # (source, indicator_id, iso3, year)
+    obs_keys: list[tuple[str, str, str, int]]  # (source, indicator_id, iso3, year)
     iso3s: list[str]
     years: list[int]
 
 
-def _fact_key(iso3: str, indicator_id: str, year: int, source: str) -> tuple[str, str, int, str]:
+def _fact_key(iso3: str, indicator_id: str, year: int, source: str) -> tuple[str, str, str, int]:
     return (source, indicator_id, iso3, year)
 
 
@@ -250,7 +250,7 @@ class StatisticalAnalyzer:
             )
 
         # Facts: one FactRecord per observation, F001..Fxxx
-        fact_id_map: dict[tuple[str, str, int, str], str] = {}
+        fact_id_map: dict[tuple[str, str, str, int], str] = {}
         facts: list[FactRecord] = []
         for idx, r in enumerate(rows, start=1):
             fact_key = _fact_key(r["iso3"], r["indicator_id"], r["year"], r["source"])

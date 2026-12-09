@@ -16,8 +16,18 @@ from ..app.budget import Budget, BudgetError, Caps
 from ..app.store import ArtifactStore, StoreError
 from ..app.telemetry import Telemetry, TelemetryError
 from ..app.warehouse import build_fixture_warehouse, warehouse_counts
+from ..compliance.policy_gate import PolicyGate
 from ..config import ConfigError, load_settings
+from ..contracts.facts import DataBrief
+from ..contracts.render import RenderSpec
+from ..contracts.script import SceneGraph
 from ..credentials import CredentialDegraded, TokenStore
+from ..render.thumbnails import ThumbnailFactory
+from ..script.fact_auditor import FactAuditor
+from ..script.retention_linter import RetentionLinter
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+FIXTURE_CONTRACTS = REPO_ROOT / "tests" / "fixtures" / "contracts" / "valid"
 
 EXIT_OK = 0
 EXIT_FAIL = 1
@@ -167,10 +177,106 @@ def store_verify(kind: str, sha256: str, env: dict[str, str] | None = None) -> t
     return (EXIT_OK if ok else EXIT_FAIL), {"ok": ok, "kind": kind, "sha256": sha256}
 
 
+def render_episode(
+    fixtures_dir: str | None = None, output_dir: str | None = None
+) -> tuple[int, dict[str, object]]:
+    """Local, offline episode pass: audit, pacing, thumbnails, policy gate.
+
+    The script step needs a paid model, so this verb starts from a recorded
+    SceneGraph (the contract fixture by default) and runs every gate after it.
+    It stops before TTS and rendering: no MP4 exists without the GPU worker.
+    Writes ``episode_report.json`` next to the thumbnails and exits non-zero
+    when any gate fails.
+    """
+    fixtures = Path(fixtures_dir) if fixtures_dir else FIXTURE_CONTRACTS
+    try:
+        brief = DataBrief.model_validate(_read_fixture(fixtures, "DataBrief"))
+        graph = SceneGraph.model_validate(_read_fixture(fixtures, "SceneGraph"))
+        spec = RenderSpec.model_validate(_read_fixture(fixtures, "RenderSpec"))
+    except (OSError, ValueError) as exc:
+        return EXIT_CONFIG, {"ok": False, "problems": [f"{type(exc).__name__}: {exc}"]}
+    try:
+        graph.validate_against(brief)
+    except ValueError as exc:
+        return EXIT_FAIL, {"ok": False, "problems": [str(exc)]}
+
+    out = Path(output_dir) if output_dir else Path("data/episodes") / graph.episode_id
+    out.mkdir(parents=True, exist_ok=True)
+
+    narration = "\n".join(scene.narration for scene in graph.scenes())
+    audit_ok, audit_failures = FactAuditor(brief).audit_string(narration)
+    pacing = RetentionLinter(graph).lint()
+
+    facts = [fact.model_dump() for fact in brief.facts]
+    first = facts[0]
+    second = facts[1] if len(facts) > 1 else facts[0]
+    thumbnail_facts = {
+        "country_a": first["iso3"],
+        "value_a": first["value"],
+        "country_b": second["iso3"],
+        "value_b": second["value"],
+        "period": first["period"],
+        "source": first["source"],
+        "license": first["license"],
+    }
+    factory = ThumbnailFactory()
+    thumbs = factory.generate(graph.episode_id, thumbnail_facts, out / "thumbnails")
+    sheet = factory.contact_sheet(graph.episode_id, thumbnail_facts, out / "thumbnails")
+
+    gate = PolicyGate().check_episode(graph.episode_id, spec, graph.scenes(), audit_ok)
+
+    report: dict[str, object] = {
+        "ok": audit_ok and pacing.passed and gate.passed,
+        "episode_id": graph.episode_id,
+        "output_dir": str(out),
+        "stages": {
+            "fact_audit": {"ok": audit_ok, "failures": audit_failures},
+            "retention_pacing": {
+                "score": pacing.score,
+                "passed": pacing.passed,
+                "failed": [f"{f.check}: {f.detail}" for f in pacing.findings if not f.ok],
+            },
+            "thumbnails": {
+                "variants": [r.variant for r in thumbs],
+                "files": [r.png_path.name for r in thumbs] + [sheet.png_path.name],
+            },
+            "policy_gate": {
+                "passed": gate.passed,
+                "failed": [c.check for c in gate.failed_checks],
+            },
+        },
+    }
+    (out / "episode_report.json").write_text(
+        json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    return (EXIT_OK if report["ok"] else EXIT_FAIL), report
+
+
+def _read_fixture(fixtures: Path, name: str) -> dict[str, object]:
+    return json.loads((fixtures / f"{name}.json").read_text(encoding="utf-8"))
+
+
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     if args[:1] in (["doctor"], []):
         code, report = doctor()
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return code
+    if args[:1] == ["render-episode"]:
+        rest = args[1:]
+        fixtures_dir = output_dir = None
+        for flag in ("--fixtures", "--out"):
+            if flag not in rest:
+                continue
+            index = rest.index(flag)
+            if index + 1 >= len(rest):
+                print(f"factory: {flag} needs a value", file=sys.stderr)
+                return EXIT_CONFIG
+            if flag == "--fixtures":
+                fixtures_dir = rest[index + 1]
+            else:
+                output_dir = rest[index + 1]
+        code, report = render_episode(fixtures_dir, output_dir)
         print(json.dumps(report, indent=2, sort_keys=True))
         return code
     if args[:1] == ["budget"]:

@@ -51,7 +51,7 @@ class FactAuditor:
         self._fact_by_id = {f.fact_id: f for f in data_brief.facts}
 
     # ---- extraction -------------------------------------------------------
-    def _extract_claims(self, text: str) -> list[tuple[str, str, str | None]]:
+    def _extract_claims(self, text: str) -> list[tuple[str, str | None, str | None]]:
         """Extract (claim_text, normalized_value_or_None, unit_or_None) from text.
 
         Patterns cover:
@@ -61,7 +61,7 @@ class FactAuditor:
         - Years: 2026 / FY2025
         - Ranges: 10-18 minutes / between 5 and 10
         """
-        claims: list[tuple[str, str, str | None]] = []
+        claims: list[tuple[str, str | None, str | None]] = []
 
         # Dollar amounts: $63,412 or $63.4k
         for m in re.finditer(r"\$[\d,]+(?:\.\d+)?(?:k|m|b)?\b", text):

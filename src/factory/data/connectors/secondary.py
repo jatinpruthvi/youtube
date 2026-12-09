@@ -15,7 +15,7 @@ from .base import BaseConnector
 class DBnomicsConnector(BaseConnector):
     """db.nomics.world — single aggregation point for OECD/Eurostat/IMF/BIS series."""
 
-    def __init__(self, **kwargs: object) -> None:
+    def __init__(self, **kwargs: Any) -> None:
         super().__init__("dbnomics", "https://api.db.nomics.world/v2", **kwargs)
 
     def fetch_series(
@@ -31,7 +31,7 @@ class DBnomicsConnector(BaseConnector):
 class UNDataConnector(BaseConnector):
     """data.un.org — population, migration, education and labour series."""
 
-    def __init__(self, **kwargs: object) -> None:
+    def __init__(self, **kwargs: Any) -> None:
         super().__init__("undata", "https://data.un.org/Handlers/DownloadHandler.ashx", **kwargs)
 
     def query(
@@ -50,7 +50,7 @@ class UNDataConnector(BaseConnector):
 class IMFConnector(BaseConnector):
     """imf.org/external/datamapper — debt-to-GDP, real GDP forecasts, inflation projections."""
 
-    def __init__(self, **kwargs: object) -> None:
+    def __init__(self, **kwargs: Any) -> None:
         super().__init__("imf", "https://www.imf.org/external/datamapper/api/v1", **kwargs)
 
     def fetch_indicator(self, indicator: str, iso3s: str | None = None) -> dict[str, Any]:
@@ -64,7 +64,7 @@ class IMFConnector(BaseConnector):
 class OWIDConnector(BaseConnector):
     """Our World in Data Grapher — clean long-run historical datasets (1800–present)."""
 
-    def __init__(self, **kwargs: object) -> None:
+    def __init__(self, **kwargs: Any) -> None:
         super().__init__("owid", "https://ourworldindata.org/grapher", **kwargs)
 
     def fetch_dataset(self, dataset: str, iso3s: str | None = None) -> dict[str, Any]:

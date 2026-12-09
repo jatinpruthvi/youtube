@@ -15,7 +15,7 @@ import json
 import math
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Protocol
+from typing import Callable, Protocol
 
 import yaml
 
@@ -112,7 +112,7 @@ class ScriptGenerator:
         topic: TopicBrief,
         data_brief_json: str,
         *,
-        fact_audit_fn: callable | None = None,
+        fact_audit_fn: Callable[[str], tuple[bool, list[str]]] | None = None,
     ) -> ScriptResult:
         """Generate a script + SceneGraph for ``topic`` grounded in ``data_brief_json``.
 

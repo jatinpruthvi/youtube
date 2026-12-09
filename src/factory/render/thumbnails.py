@@ -198,7 +198,7 @@ def _outlier_spike_html(episode_id: str, f: dict) -> str:
 .flag{{width:360px;height:200px;background:#ef4444;border-radius:12px;margin-bottom:24px}}
 .name{{font-size:44px;font-weight:700;margin-bottom:16px}}
 .big{{font-size:130px;font-weight:900;color:#ef4444;margin-bottom:24px}}
-.spark{{width:700px;height:120px;background:#374151;border-radius=8px;margin-top:30px}}</style>
+.spark{{width:700px;height:120px;background:#374151;border-radius:8px;margin-top:30px}}</style>
 </head><body>
 <div class="stage">
 <div class="card"><div class="flag"></div><div class="name">{_html_esc(country)} — the outlier</div>
@@ -235,8 +235,8 @@ def relative_luminance(rgb: tuple[int, int, int]) -> float:
 
 
 def parse_hex(hex_color: str) -> tuple[int, int, int]:
-    hex_color = hex_color.lstrip("#")
-    return tuple(int(hex_color[i:i + 2], 16) for i in (0, 2, 4))
+    h = hex_color.lstrip("#")
+    return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
 
 
 def contrast_ratio(fg: str | tuple[int, int, int], bg: str | tuple[int, int, int]) -> float:

@@ -9,7 +9,7 @@
     {
       "measured": -14.0,
       "name": "loudness_lufs",
-      "threshold": "-14.0 \u00b1 0.5",
+      "threshold": "-14.0 ± 0.5",
       "verdict": "pass"
     },
     {

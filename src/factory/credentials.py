@@ -212,6 +212,7 @@ class Credential:
             minted_at=tokens.minted_at,
         )
         self._store.save(updated)
+        assert updated.access_token is not None  # every refresh returns one
         return updated.access_token
 
     def canary(self) -> State:
@@ -230,6 +231,7 @@ class Credential:
 def post_form(url: str, data: dict[str, str]) -> tuple[int, dict[str, Any]]:
     """The default :data:`Http`: a single form POST, no retries, no redirects."""
     import urllib.error
+    import urllib.parse
     import urllib.request
 
     body = urllib.parse.urlencode(data).encode("utf-8")

@@ -19,7 +19,7 @@ from .base import BaseConnector
 class WorldBankConnector(BaseConnector):
     """Thin client for the World Bank API v2."""
 
-    def __init__(self, **kwargs: object) -> None:
+    def __init__(self, **kwargs: Any) -> None:
         super().__init__("worldbank", "https://api.worldbank.org/v2", **kwargs)
 
     def fetch_indicator(
@@ -51,8 +51,12 @@ class WorldBankConnector(BaseConnector):
             params["page"] = page
             envelope = self.get(f"/country/{iso3 or 'all'}/indicator/{indicator}", params=params)
             # World Bank returns [metadata, data]
-            data = envelope[1] if isinstance(envelope, list) and len(envelope) == 2 else []
-            page_info = envelope[0] if isinstance(envelope, list) and len(envelope) == 2 else {}
+            data: list[dict[str, Any]]
+            page_info: dict[str, Any]
+            if isinstance(envelope, list) and len(envelope) == 2:
+                page_info, data = envelope[0], envelope[1]
+            else:
+                page_info, data = {}, []
             rows.extend(data)
             total_pages = int(page_info.get("pages", 1)) if page_info else 1
             if page >= total_pages:
