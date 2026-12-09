@@ -8,7 +8,7 @@ This file gives Claude (and any AI model) the essential context to work effectiv
 
 **Mission:** AI-powered automated data documentary factory generating $1,500–$2,000/day from YouTube/Facebook ad revenue within 24–36 months, on a ~$100/month infrastructure budget.
 
-**Current state:** 27/69 tracker items done. All pure-code, non-cloud items complete. Remaining 42 items are blocked on cloud infrastructure (Hetzner GPU worker, R2/B2 storage, YouTube OAuth).
+**Current state:** 28/69 tracker items done. All pure-code, non-cloud items complete. Remaining 42 items are blocked on cloud infrastructure (Hetzner GPU worker, R2/B2 storage, YouTube OAuth).
 
 **Pipeline (working today):**
 ```
@@ -67,7 +67,7 @@ youtube/                          # Project root
 │   └── domain/                   # (planned) pure business logic, no I/O
 ├── tests/
 │   ├── fixtures/contracts/       # Valid/invalid JSON fixtures for 11 contracts
-│   ├── test_*.py                 # 257 test functions, all pass
+│   ├── test_*.py                 # 313 test functions, all pass
 │   └── conftest.py               # (planned) shared pytest fixtures
 ├── config/                       # models.yaml, prompts/, style_guide.yaml
 ├── assets/                       # audio/, flags/, fonts/, geo/, licenses.json

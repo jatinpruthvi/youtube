@@ -2,7 +2,7 @@
 
 > **Project:** Automated Data Documentary Network  
 > **Mission:** $1,500-$2,000/day ($45k-$60k/month) of profit from pure platform ad revenue in 24-36 months  
-> **Progress:** **27/69 items (39%)** · **119.0h remaining** of **186.5h total**
+> **Progress:** **28/69 items (41%)** · **117.5h remaining** of **186.5h total**
 
 <!-- Generated from tracker/items.json via `python3 scripts/track.py sync-md` -->
 
@@ -20,7 +20,7 @@ python3 scripts/track.py set INF-01 done  # Mark item done & auto-sync this Mark
 ### By Phase
 | Phase | Items Done | Total Effort |
 | :--- | :---: | :---: |
-| **Phase 0: Core Factory** | 20 / 41 | 115.0h |
+| **Phase 0: Core Factory** | 21 / 41 | 115.0h |
 | **Phase 1: Publishing and Early Operations** | 7 / 19 | 44.5h |
 | **Phase 2: Monetization and Retention** | 0 / 6 | 16.0h |
 | **Phase 3: Scale and Network** | 0 / 3 | 11.0h |
@@ -32,7 +32,7 @@ python3 scripts/track.py set INF-01 done  # Mark item done & auto-sync this Mark
 | **T02** | [Fact-Grounded Economic Data Layer (SQLite + FastMCP)](#t02-fact-grounded-economic-data-layer-sqlite--fastmcp) | 9 / 9 | 25.0h |
 | **T03** | [Topic Intelligence & Editorial Queue](#t03-topic-intelligence--editorial-queue) | 4 / 4 | 9.0h |
 | **T04** | [Claude Narrative Script & Fact-Audit Engine](#t04-claude-narrative-script--fact-audit-engine) | 4 / 4 | 12.0h |
-| **T05** | [Voiceover, Forced Alignment & Audio Mastering](#t05-voiceover-forced-alignment--audio-mastering) | 1 / 6 | 14.0h |
+| **T05** | [Voiceover, Forced Alignment & Audio Mastering](#t05-voiceover-forced-alignment--audio-mastering) | 2 / 6 | 14.0h |
 | **T06** | [4K 60FPS GPU Rendering & Visual Template Library](#t06-4k-60fps-gpu-rendering--visual-template-library) | 1 / 11 | 36.0h |
 | **T07** | [Thumbnail Factory & A/B Packaging](#t07-thumbnail-factory--ab-packaging) | 2 / 2 | 4.5h |
 | **T08** | [Automated QA Gate & Mobile Approval Bot](#t08-automated-qa-gate--mobile-approval-bot) | 0 / 2 | 5.5h |
@@ -144,22 +144,22 @@ python3 scripts/track.py set INF-01 done  # Mark item done & auto-sync this Mark
 </details>
 
 ## T05: Voiceover, Forced Alignment & Audio Mastering
-*Zero-marginal-cost GPU TTS, pronunciation lexicon, WhisperX word timestamps, BGM ducking, SFX sync, and -14 LUFS mastering.* (**1/6 complete**)
+*Zero-marginal-cost GPU TTS, pronunciation lexicon, WhisperX word timestamps, BGM ducking, SFX sync, and -14 LUFS mastering.* (**2/6 complete**)
 
 | Status | ID | Priority | Phase | Est. | Dependencies | Item & Acceptance Criteria |
 | :---: | :--- | :---: | :--- | :---: | :--- | :--- |
 | ⬜ Todo | `AUD-01` | `P0` | `P0` | 3h | `INF-02` | **Deploy local GPU TTS (MeloTTS primary, Kokoro-82M alternate, Azure Neural fallback) with a locked narrator voice**<br/><sub>✓ The locked local voice synthesizes clean 48kHz narration per scene and reports version/hash/runtime data; provider fallback is explicit and priced. Failure, missing voice assets, or flagged pronunciation blocks render rather than silently switching voice.</sub> |
-| ⬜ Todo | `AUD-02` | `P0` | `P0` | 1.5h | `AUD-01` | **Build Pronunciation Lexicon & SSML/Pause Preprocessor for countries, currencies, and acronyms**<br/><sub>✓ Correctly pronounces 100+ tricky terms (Gini, PPP, OECD, Liechtenstein, Luxembourg, CHF, UAE, etc.) with natural pauses.</sub> |
+| ✅ Done | `AUD-02` | `P0` | `P0` | 1.5h | `AUD-01` | **Build Pronunciation Lexicon & SSML/Pause Preprocessor for countries, currencies, and acronyms**<br/><sub>✓ Correctly pronounces 100+ tricky terms (Gini, PPP, OECD, Liechtenstein, Luxembourg, CHF, UAE, etc.) with natural pauses.</sub> |
 | ⬜ Todo | `AUD-03` | `P0` | `P0` | 2.5h | `AUD-01` | **Integrate WhisperX / stable-ts Forced Word-Level Alignment**<br/><sub>✓ Outputs per-scene word timestamp JSON (start_ms, end_ms) accurate within +-40ms to drive visual animation triggers.</sub> |
 | ✅ Done | `AUD-04` | `P0` | `P0` | 2h | `INF-03` | **Curate royalty-free ambient documentary BGM stems & micro-SFX library with license manifest**<br/><sub>✓ At least 6 loopable BGM tracks + 15 crisp SFX stored in assets/ with documented commercial licenses in assets/licenses.json.</sub> |
 | ⬜ Todo | `AUD-05` | `P0` | `P0` | 3h | `AUD-03`, `AUD-04` | **Build FFmpeg Audio Mixer (sidechain BGM ducking, timestamped SFX injection, 2-pass -14 LUFS mastering)**<br/><sub>✓ Master audio hits -14.0 +- 0.5 LUFS, <= -1.0 dBTP true peak, smooth BGM ducking, and exact frame-synced SFX hits.</sub> |
 | ⬜ Todo | `AUD-06` | `P0` | `P0` | 2h | `AUD-03` | **Build the spoken-number back-check: ASR the TTS audio and diff the numerals against the fact ledger**<br/><sub>✓ Each scene's synthesised narration is decoded with a local ASR model and every spoken numeral is normalised to a value and diffed against that scene's DataBrief Fact IDs; any mismatch, missing number or extra number fails the episode before render. The script fact-audit (SCR-03) proves the TEXT is grounded and proves nothing about the AUDIO, so a TTS engine can read 82,000 as eighty-two hundred and the channel's 0% hallucination claim is still false on screen. Runs on every episode; golden fixture for the number normaliser included.</sub> |
 
 <details>
-<summary>Checklist View — T05 (1/6)</summary>
+<summary>Checklist View — T05 (2/6)</summary>
 
 - [ ] **`AUD-01`** (P0, 3h) — Deploy local GPU TTS (MeloTTS primary, Kokoro-82M alternate, Azure Neural fallback) with a locked narrator voice
-- [ ] **`AUD-02`** (P0, 1.5h) — Build Pronunciation Lexicon & SSML/Pause Preprocessor for countries, currencies, and acronyms
+- [x] **`AUD-02`** (P0, 1.5h) — Build Pronunciation Lexicon & SSML/Pause Preprocessor for countries, currencies, and acronyms
 - [ ] **`AUD-03`** (P0, 2.5h) — Integrate WhisperX / stable-ts Forced Word-Level Alignment
 - [x] **`AUD-04`** (P0, 2h) — Curate royalty-free ambient documentary BGM stems & micro-SFX library with license manifest
 - [ ] **`AUD-05`** (P0, 3h) — Build FFmpeg Audio Mixer (sidechain BGM ducking, timestamped SFX injection, 2-pass -14 LUFS mastering)

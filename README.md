@@ -50,21 +50,26 @@ src/factory/
 ├── app/store.py    hash-addressed, write-once artifacts; no delete (INF-07)
 ├── app/migrate.py  numbered migrations, WAL, foreign keys
 ├── app/backup.py   backup with manifest, restore verified against it
+├── app/archive.py  archive sync with a SigV4 S3 client, and the 7-day scratch prune (INF-04, code only)
+├── audio/lexicon.py pronunciation lexicon + SSML/pause preprocessor, 200+ terms (AUD-02)
+├── audio/tts.py     narration seam, locked voice, priced fallback, deterministic offline engine (AUD-01 partial)
 ├── app/warehouse.py fixture warehouse for the restore smoke test
 ├── data/schema.sql  production warehouse schema: 11 tables, WAL, FK, idempotent (DAT-01)
 └── data/            SQLite warehouse (production.db), schema.sql, episode artifacts
 └── interfaces/    `factory doctor`, `factory budget` — the checks a cron job runs
-tests/             257 test functions: fixtures, the dependency rule, the seven-day clock, the ledger, telemetry, the store, the warehouse schema, connectors, editorial queue, normalizer, miner, demand gate, analyzer, MCP server, topic scorer
+tests/             313 test functions: fixtures, the dependency rule, the seven-day clock, the ledger, telemetry, the store, the warehouse schema, connectors, editorial queue, normalizer, miner, demand gate, analyzer, MCP server, topic scorer, lexicon, narration, archive
 ```
 
 ```bash
-python -m pytest                          # the full suite (257 test functions)
+python -m pytest                          # the full suite (313 test functions)
 PYTHONPATH=src python -m factory doctor   # exit 2 + the name of every missing variable
 PYTHONPATH=src python -m factory budget   # caps, today's spend, open holds
 PYTHONPATH=src python -m factory telemetry # today's costs by category
 PYTHONPATH=src python -m factory restore-smoke   # migrate, back up, delete, restore, verify (INF-07)
 PYTHONPATH=src python -m factory render-episode  # script, audit, pacing, thumbnails, gate (no MP4 yet)
 PYTHONPATH=src python -m factory render-episode --script tests/fixtures/recorded_script.json
+PYTHONPATH=src python -m factory archive-sync    # copy artifacts + snapshots to the archive (INF-04)
+PYTHONPATH=src python -m factory prune-scratch   # dry run; add --apply to delete old scratch (INF-04)
 python3 scripts/gen_contract_fixtures.py  # regenerate the golden fixtures
 python3 scripts/gen_audio_assets.py       # write the placeholder BGM/SFX WAVs (gitignored)
 python3 scripts/check_docs.py             # 18 documentation checks

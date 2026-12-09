@@ -66,6 +66,9 @@ SPEC: tuple[Spec, ...] = (
     Spec("TELEMETRY_DB_PATH", str, False, "the SQLite store of daily costs by category (INF-05)"),
     Spec("TELEMETRY_ALERT_USD", float, False, "daily per-category spend that fires the alert (INF-05)"),
     Spec("ARTIFACT_STORE_PATH", str, False, "the content-addressed artifact store root (INF-07)"),
+    Spec("ARCHIVE_LOCAL_PATH", str, False, "the local archive the sync writes to (INF-04)"),
+    Spec("SCRATCH_PATH", str, False, "the scratch cache the prune policy cleans (INF-04)"),
+    Spec("SCRATCH_RETENTION_DAYS", float, False, "days a scratch file may stay (INF-04)"),
     Spec("LLM_MONTHLY_UNIT_COST_USD", float, False, "per-episode cost, not an allowance (R21)"),
     Spec("LOG_LEVEL", str, False, "DEBUG/INFO/WARNING/ERROR"),
 )
@@ -83,6 +86,9 @@ DEFAULTS: dict[str, Any] = {
     "TELEMETRY_DB_PATH": "data/telemetry.sqlite3",
     "TELEMETRY_ALERT_USD": 1.0,
     "ARTIFACT_STORE_PATH": "data/artifacts",
+    "ARCHIVE_LOCAL_PATH": "data/archive",
+    "SCRATCH_PATH": "data/scratch",
+    "SCRATCH_RETENTION_DAYS": 7.0,
     "LLM_MONTHLY_UNIT_COST_USD": 0.30,
     "LOG_LEVEL": "INFO",
 }
@@ -115,6 +121,9 @@ class Settings(BaseModel):
     telemetry_db_path: Path
     telemetry_alert_usd: float
     artifact_store_path: Path
+    archive_local_path: Path
+    scratch_path: Path
+    scratch_retention_days: int
     llm_monthly_unit_cost_usd: float
     log_level: str
 
@@ -156,6 +165,13 @@ class Settings(BaseModel):
     def _alert_line_positive(cls, v: float) -> float:
         if v <= 0:
             raise ValueError("must be a positive number of dollars")
+        return v
+
+    @field_validator("scratch_retention_days")
+    @classmethod
+    def _retention_window(cls, v: int) -> int:
+        if v < 0:
+            raise ValueError("must be zero or more days")
         return v
 
     @field_validator("log_level")
@@ -259,6 +275,9 @@ def load_settings(
             telemetry_db_path=Path(values["TELEMETRY_DB_PATH"]),
             telemetry_alert_usd=values["TELEMETRY_ALERT_USD"],
             artifact_store_path=Path(values["ARTIFACT_STORE_PATH"]),
+            archive_local_path=Path(values["ARCHIVE_LOCAL_PATH"]),
+            scratch_path=Path(values["SCRATCH_PATH"]),
+            scratch_retention_days=int(values["SCRATCH_RETENTION_DAYS"]),
             llm_monthly_unit_cost_usd=values["LLM_MONTHLY_UNIT_COST_USD"],
             log_level=values["LOG_LEVEL"],
         )

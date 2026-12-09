@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "note": "AUD-01. The narrator voice is locked. A production-ready engine refuses to run until the voice asset hash is pinned; a placeholder engine is labelled as such and is not used for a published episode.",
+  "locked_voice": {
+    "voice_id": "narrator-en-doc-01",
+    "engine": "melotts",
+    "licensed": true,
+    "asset_sha256": null
+  },
+  "engines": [
+    {
+      "id": "melotts",
+      "model": "MeloTTS-English",
+      "production_ready": false,
+      "price_usd_per_1k_chars": 0.0
+    },
+    {
+      "id": "kokoro",
+      "model": "Kokoro-82M",
+      "production_ready": false,
+      "price_usd_per_1k_chars": 0.0
+    },
+    {
+      "id": "azure-neural",
+      "model": "en-US-AndrewNeural",
+      "production_ready": true,
+      "price_usd_per_1k_chars": 0.016
+    }
+  ]
+}

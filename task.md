@@ -6,18 +6,21 @@ Single source of truth for what has been built, what is blocked, and what remain
 
 - **Branch:** `arena/a8f36015-youtube` (branched from `main` @ `2458d30`)
 - **Latest commit:** `a9be073` Add blocker.md and task.md project tracking files
-- **Tests:** all pass (`PYTHONPATH=src .venv/bin/python -m pytest`, 257 test functions)
+- **Tests:** all pass (`PYTHONPATH=src .venv/bin/python -m pytest`, 313 test functions)
 - **Doc checks:** ALL PASS (18 checks via `scripts/check_docs.py`)
 - **Consistency:** OK (`scripts/check_consistency.py`, 69 items / 186.5h)
 - **Working tree:** clean
 
-## What is done (27 / 69 tracker items)
+## What is done (28 / 69 tracker items)
 
 ### Data layer (DAT-01 … DAT-09)
 11-table warehouse schema, World Bank / FRED / OECD / secondary connectors with cassette harness, normalizer, statistical analyzer, MCP server (4 tools: get_indicator, rank_countries, get_series, search_datasets), topic scoring, YouTube miner, demand gate.
 
-### Infrastructure (INF-03, INF-05, INF-06, INF-07, INF-08)
-Python project skeleton (pyproject.toml, .env template, logging), provider spend/operating-cost telemetry, typed contract package with schema versions and golden fixtures, content-addressed artifact store with restore/backup smoke tests, cost reservation and hard caps before GPU/paid-model calls. (These are code-complete; external acceptance blockers remain for INF-01/04.)
+### Infrastructure (INF-03, INF-05, INF-06, INF-07, INF-08, INF-04 partial)
+Python project skeleton (pyproject.toml, .env template, logging), provider spend/operating-cost telemetry, typed contract package with schema versions and golden fixtures, content-addressed artifact store with restore/backup smoke tests, cost reservation and hard caps before GPU/paid-model calls, archive sync with a SigV4 S3 client and a 7-day scratch prune that refuses to touch artifacts. (These are code-complete; external acceptance blockers remain for INF-01/04 — INF-04 still needs a live bucket before it counts as done.)
+
+### Narration seam (AUD-01 partial)
+`src/factory/audio/tts.py`: the engine protocol, the locked voice with its licence and asset-hash check, a router that falls back only to a priced engine and blocks instead of switching narrator, and a deterministic offline engine so the chain after the voiceover can be built. The GPU engines themselves are not deployed.
 
 
 ### Scripting layer (SCR-01 … SCR-04)
@@ -31,7 +34,8 @@ Python project skeleton (pyproject.toml, .env template, logging), provider spend
 - THM-01 Thumbnail factory — 3 CTR variants (Map Contrast, Flag Showdown, Outlier Spike) at 1920×1080, ≤10s, Playwright with stdlib PNG fallback
 - THM-02 Mobile contact sheet (168×94 px panels) + WCAG AA contrast checker
 
-### Audio & compliance (AUD-04, CMP-02)
+### Audio & compliance (AUD-02, AUD-04, CMP-02)
+- AUD-02 Pronunciation lexicon + preprocessor: `config/audio/lexicon.json` (200+ terms) and `src/factory/audio/lexicon.py`; respells for TTS, emits SSML with explicit pauses, and reports a term with no verified pronunciation instead of guessing
 - AUD-04 6 BGM tracks + 15 SFX in `assets/audio/{bgm,sfx}` with `assets/licenses.json`
 - CMP-02 Anti-demonetization policy checklist + citation/license audit manifest (`src/factory/compliance/policy_gate.py`)
 

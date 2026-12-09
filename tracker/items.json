@@ -393,7 +393,7 @@
       "track": "T05",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 1.5,
       "title": "Build Pronunciation Lexicon & SSML/Pause Preprocessor for countries, currencies, and acronyms",
       "dependencies": [

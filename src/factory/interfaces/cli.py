@@ -11,6 +11,7 @@ import json
 import sys
 from pathlib import Path
 
+from ..app.archive import ArchiveError, ArchiveSync, LocalArchive, ScratchError, ScratchPruner
 from ..app.backup import BackupError, backup, load_manifest, restore, verify
 from ..app.budget import Budget, BudgetError, Caps
 from ..app.store import ArtifactStore, StoreError
@@ -153,6 +154,49 @@ def verify_backup(backup_dir: str, db_path: str | None = None) -> tuple[int, dic
     }
 
 
+def archive_sync(
+    archive_path: str | None = None,
+    snapshot_paths: list[str] | None = None,
+    env: dict[str, str] | None = None,
+) -> tuple[int, dict[str, object]]:
+    """INF-04 — copy the artifact store and the named snapshots to the archive."""
+    try:
+        settings = load_settings(environ=env)
+    except ConfigError as exc:
+        return EXIT_CONFIG, {"ok": False, "problems": exc.problems}
+    snapshots = {Path(p).name: Path(p) for p in (snapshot_paths or [])}
+    try:
+        manifest = ArchiveSync(
+            ArtifactStore(settings.artifact_store_path),
+            LocalArchive(archive_path or settings.archive_local_path),
+        ).sync(snapshots=snapshots)
+    except (ArchiveError, OSError) as exc:
+        return EXIT_FAIL, {"ok": False, "error": str(exc)}
+    return EXIT_OK, {"ok": True, **manifest.to_json()}
+
+
+def prune_scratch(
+    scratch_path: str | None = None,
+    days: int | None = None,
+    apply: bool = False,
+    env: dict[str, str] | None = None,
+) -> tuple[int, dict[str, object]]:
+    """INF-04 — delete rebuildable scratch older than the window. Dry run by default."""
+    try:
+        settings = load_settings(environ=env)
+    except ConfigError as exc:
+        return EXIT_CONFIG, {"ok": False, "problems": exc.problems}
+    try:
+        pruner = ScratchPruner(
+            scratch_path or settings.scratch_path,
+            retention_days=settings.scratch_retention_days if days is None else days,
+        )
+        report = pruner.prune(dry_run=not apply)
+    except (ScratchError, OSError) as exc:
+        return EXIT_FAIL, {"ok": False, "error": str(exc)}
+    return EXIT_OK, {"ok": True, **report.to_json()}
+
+
 def store_put(kind: str, file_path: str, env: dict[str, str] | None = None) -> tuple[int, dict[str, object]]:
     """Write a file into the content-addressed store and print its reference."""
     try:
@@ -293,6 +337,18 @@ def render_episode(
     return (EXIT_OK if report["ok"] else EXIT_FAIL), report
 
 
+def _flag_values(args: list[str], flags: tuple[str, ...]) -> dict[str, str]:
+    """Read ``--flag value`` pairs, so two commands do not repeat the loop."""
+    values: dict[str, str] = {}
+    for flag in flags:
+        if flag not in args:
+            continue
+        index = args.index(flag)
+        if index + 1 < len(args):
+            values[flag] = args[index + 1]
+    return values
+
+
 def _read_fixture(fixtures: Path, name: str) -> dict[str, object]:
     return json.loads((fixtures / f"{name}.json").read_text(encoding="utf-8"))
 
@@ -317,6 +373,20 @@ def main(argv: list[str] | None = None) -> int:
         code, report = render_episode(
             values.get("--fixtures"), values.get("--out"), values.get("--script")
         )
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return code
+    if args[:1] == ["archive-sync"]:
+        rest = args[1:]
+        values = _flag_values(rest, ("--archive", "--snapshot"))
+        snapshot = values.get("--snapshot")
+        code, report = archive_sync(values.get("--archive"), [snapshot] if snapshot else None)
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return code
+    if args[:1] == ["prune-scratch"]:
+        rest = args[1:]
+        values = _flag_values(rest, ("--scratch", "--days"))
+        days = int(values["--days"]) if "--days" in values else None
+        code, report = prune_scratch(values.get("--scratch"), days, apply="--apply" in rest)
         print(json.dumps(report, indent=2, sort_keys=True))
         return code
     if args[:1] == ["budget"]:

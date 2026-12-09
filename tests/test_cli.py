@@ -126,3 +126,35 @@ def test_telemetry_report_names_a_bad_alert_line(tmp_path: pathlib.Path) -> None
     code, report = telemetry_report(env=env)
     assert code == EXIT_CONFIG
     assert any("TELEMETRY_ALERT_USD" in p for p in report["problems"])
+
+
+def test_archive_sync_then_prune_scratch_through_the_cli(tmp_path: pathlib.Path) -> None:
+    from factory.app.store import ArtifactStore
+    from factory.interfaces.cli import archive_sync, prune_scratch
+
+    env = dict(
+        ENV,
+        ARTIFACT_STORE_PATH=str(tmp_path / "artifacts"),
+        ARCHIVE_LOCAL_PATH=str(tmp_path / "archive"),
+        SCRATCH_PATH=str(tmp_path / "scratch"),
+    )
+    ArtifactStore(tmp_path / "artifacts").put(b"report", "reports")
+    (tmp_path / "scratch").mkdir()
+
+    code, report = archive_sync(env=env)
+    assert code == EXIT_OK, report
+    assert report["uploaded"] == 1
+    assert (tmp_path / "archive" / str(report["files"][0]["key"])).is_file()
+
+    code, report = prune_scratch(env=env, apply=True)
+    assert code == EXIT_OK, report
+    assert report["dry_run"] is False
+
+
+def test_archive_sync_names_a_missing_snapshot(tmp_path: pathlib.Path) -> None:
+    from factory.interfaces.cli import EXIT_FAIL, archive_sync
+
+    env = dict(ENV, ARCHIVE_LOCAL_PATH=str(tmp_path / "archive"))
+    code, report = archive_sync(snapshot_paths=[str(tmp_path / "gone.json")], env=env)
+    assert code == EXIT_FAIL
+    assert "does not exist" in str(report["error"])

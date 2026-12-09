@@ -9,7 +9,7 @@ These three items require cloud accounts/infrastructure that is not available in
 | ID | Title | What it needs | Why blocked | Downstream impact |
 |----|-------|---------------|-------------|-------------------|
 | INF-01 | Provision the control plane and a provision-on-demand GPU worker within the monthly cost budget | Hetzner cloud account + GPU worker | No cloud app connected; sandbox has no outbound access to Hetzner | Blocks INF-02, AUD-01/02/03, REN-02+, ORC-01/02/03, CMP-03/05/06 |
-| INF-04 | Configure Cloudflare R2 (or Backblaze B2) archive sync & NVMe auto-pruning policy | R2/B2 bucket + credentials | No cloud app connected | Blocks INF-09 |
+| INF-04 | Configure Cloudflare R2 (or Backblaze B2) archive sync & NVMe auto-pruning policy | R2/B2 bucket + credentials | No cloud app connected. The sync, the SigV4 client and the 7-day prune exist in `src/factory/app/archive.py` and run against a local directory; only a live bucket is missing | Blocks INF-09 |
 | CMP-01 | Create the flagship YouTube channel and baseline channel identity | YouTube/Google account + OAuth | No cloud app connected | Blocks CMP-02 (done via local manifest only), CMP-03/04/05/06, PUB-01+, VAL-01 |
 
 **Consequence:** The actual video rendering pipeline (REN-02…REN-09 — ManimGL/ModernGL GPU rasterizer, NVENC ffmpeg master, scene parallelism, R2 upload) exists only as design in `docs/ARCHITECTURE.md §5`. There is no renderer code in `src/factory/render/` beyond the thumbnail factory. An MP4 cannot be produced today.
@@ -77,10 +77,11 @@ All pure-code, non-cloud items are complete:
 | REN-01 | Visual design system + RenderSpec contract | Done |
 | THM-01 | Thumbnail factory (3 variants, 1920×1080) | Done |
 | THM-02 | Mobile contact sheet + WCAG AA contrast checker | Done |
+| AUD-02 | Pronunciation lexicon + SSML/pause preprocessor (`config/audio/lexicon.json`, `src/factory/audio/lexicon.py`) | Done |
 | AUD-04 | BGM + SFX asset library with license manifest | Done |
 | CMP-02 | Anti-demonetization policy checklist + citation/license manifest | Done (local manifest; YouTube gate needs CMP-01) |
 
-**Verification:** Full test suite (257 test functions) passes; all 18 doc checks pass; `check_consistency.py` OK. Tracker: 27 done / 42 todo (of 69 total).
+**Verification:** Full test suite (313 test functions) passes; all 18 doc checks pass; `check_consistency.py` OK. Tracker: 28 done / 41 todo (of 69 total).
 
 ---
 
