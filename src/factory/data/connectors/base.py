@@ -19,7 +19,6 @@ import time
 from enum import Enum
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlencode
 
 import httpx
 
@@ -121,7 +120,6 @@ class BaseConnector:
         that needs a cassette it does not have is a broken test, not a live call.
         """
         url = f"{self.base_url}{path}"
-        key = _request_key(self.connector, "GET", url, params)
 
         cached = self._cassette.read("GET", url, params)
         if cached is not None:

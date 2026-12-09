@@ -5,8 +5,7 @@ from __future__ import annotations
 import json
 import pathlib
 
-from factory.config import load_settings
-from factory.credentials import Tokens, assert_durable, TokenStore
+from factory.credentials import Tokens, TokenStore, assert_durable
 from factory.interfaces.cli import EXIT_CONFIG, EXIT_CREDENTIAL, EXIT_OK, doctor, main
 
 ENV = {

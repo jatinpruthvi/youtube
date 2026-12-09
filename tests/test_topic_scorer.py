@@ -9,7 +9,7 @@ from datetime import date
 
 import pytest
 
-from factory.data.topics import TopicScorer, TopicScore
+from factory.data.topics import TopicScorer
 
 
 def _evidence(value: float = 50000.0, source: str = "YouTube autocomplete cassette") -> dict:

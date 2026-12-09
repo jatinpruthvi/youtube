@@ -15,7 +15,6 @@ Sections:
   5. the rule R22 and the two adoptions
 """
 
-import json
 import os
 import re
 import sys

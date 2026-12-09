@@ -107,12 +107,7 @@ class RetentionLinter:
         interrupt_ok = True
         interrupt_detail = ""
         for i in range(len(timestamps) - 1):
-            _, s1, e1 = timestamps[i]
-            _, s2, _ = timestamps[i + 1]
-            gap = s2 - e1  # should be 0 (contiguous)
-            template_changed = (
-                self._scenes[i].template != self._scenes[i + 1].template
-            )
+            _, s1, _ = timestamps[i]
             # Check that within any 55s window, there's a template change
             window_start = s1
             window_end = s1 + self.INTERRUPT_MAX_GAP_S

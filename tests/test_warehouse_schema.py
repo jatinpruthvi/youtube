@@ -9,15 +9,14 @@ Acceptance:
 from __future__ import annotations
 
 import pathlib
-import sqlite3
 import sys
 
 import pytest
 
 sys.path.insert(0, "src")
 
-from factory.app.backup import backup, load_manifest, restore, verify  # noqa: E402
-from factory.app.migrate import connect, migrate  # noqa: E402
+from factory.app.backup import backup, restore, verify  # noqa: E402
+from factory.app.migrate import connect  # noqa: E402
 
 SCHEMA_PATH = pathlib.Path("data/schema.sql")
 

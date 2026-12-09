@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from factory.app.migrate import connect
-from factory.contracts.topic import ScoreComponents, TopicBrief, WEIGHTS
+from factory.contracts.topic import WEIGHTS, ScoreComponents, TopicBrief
 
 # Launch clusters (SYSTEM_DESIGN.md §3.1: "one cluster, 30 deep")
 DEFAULT_CLUSTERS = (
@@ -140,10 +140,10 @@ class EditorialQueue:
 # TOP-02 — YouTube Autocomplete & Outlier Competitor Video Miner
 # ============================================================================
 
-import hashlib
-from dataclasses import dataclass
+import hashlib  # noqa: E402 - section-local imports keep the TOP blocks readable
+from dataclasses import dataclass  # noqa: E402
 
-import httpx
+import httpx  # noqa: E402
 
 
 def _miner_key(connector: str, method: str, url: str, params: dict[str, object]) -> str:
@@ -299,7 +299,7 @@ class ConnectorError(RuntimeError):
 # TOP-04 — Pre-production demand gate
 # ============================================================================
 
-from datetime import datetime, timedelta
+from datetime import datetime  # noqa: E402
 
 
 @dataclass
@@ -408,7 +408,7 @@ class DemandGate:
 # TOP-03 — Evidence-based topic scorer
 # ============================================================================
 
-from dataclasses import dataclass
+from dataclasses import dataclass  # noqa: E402
 
 
 @dataclass(frozen=True)

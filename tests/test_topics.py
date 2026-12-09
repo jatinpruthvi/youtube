@@ -6,9 +6,7 @@ the indicator data.
 
 from __future__ import annotations
 
-import json
 import pathlib
-import subprocess
 import sys
 
 import pytest
@@ -16,7 +14,7 @@ import pytest
 sys.path.insert(0, "src")
 
 from factory.app.migrate import connect  # noqa: E402
-from factory.contracts.topic import DemandEvidence, ScoreComponents, WEIGHTS  # noqa: E402
+from factory.contracts.topic import WEIGHTS, DemandEvidence, ScoreComponents  # noqa: E402
 from factory.data.topics import DEFAULT_CLUSTERS, EditorialQueue  # noqa: E402
 
 SCHEMA_PATH = pathlib.Path("data/schema.sql")

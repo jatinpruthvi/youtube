@@ -7,9 +7,7 @@ import os
 import tempfile
 from types import SimpleNamespace
 
-import pytest
-
-from factory.compliance.policy_gate import GateReport, PolicyCheck, PolicyGate
+from factory.compliance.policy_gate import GateReport, PolicyGate
 
 ROOT_TMP = None  # set per test via tmp_path
 
@@ -134,7 +132,8 @@ def test_no_unlicensed_commercial_assets_fails(tmp_path) -> None:
 
 
 def test_check_episode_all_pass() -> None:
-    import tempfile, os
+    import os
+    import tempfile
     d = tempfile.mkdtemp()
     licenses = os.path.join(d, "licenses.json")
     with open(licenses, "w") as f:

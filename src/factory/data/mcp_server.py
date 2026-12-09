@@ -15,7 +15,6 @@ Claude can never receive a figure that isn't grounded in a frozen snapshot.
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 from typing import Any, List
 

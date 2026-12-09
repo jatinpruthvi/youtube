@@ -13,7 +13,7 @@ import pytest
 
 from factory.app.backup import BackupError, Manifest, backup, load_manifest, restore, verify
 from factory.app.migrate import Migration, MigrationError, applied_versions, connect, migrate
-from factory.app.store import ArtifactRef, ArtifactStore, StoreError, sha256_bytes
+from factory.app.store import ArtifactStore, StoreError, sha256_bytes
 from factory.app.warehouse import build_fixture_warehouse, warehouse_counts
 
 
@@ -192,8 +192,6 @@ def test_restore_refuses_a_copy_that_no_longer_matches_its_manifest(tmp_path: pa
     db = tmp_path / "warehouse.sqlite3"
     build_fixture_warehouse(db)
     backup(db, tmp_path / "backup")
-    manifest_path = tmp_path / "backup" / "manifest.json"
-    manifest = load_manifest(tmp_path / "backup")
     # tamper with a byte of the copy, then try to restore it
     copy = tmp_path / "backup" / "warehouse.sqlite3"
     data = bytearray(copy.read_bytes())

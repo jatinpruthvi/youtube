@@ -208,7 +208,7 @@ def test_demand_gate_fails_when_low_volume(tmp_path: pathlib.Path) -> None:
 
 
 def test_demand_gate_outlier_videos_count_toward_volume(tmp_path: pathlib.Path) -> None:
-    from factory.data.topics import DemandGate, CompetitorVideo
+    from factory.data.topics import DemandGate
 
     db = tmp_path / "warehouse.sqlite3"
     from factory.app.migrate import connect

@@ -10,8 +10,6 @@ import json
 import wave
 from pathlib import Path
 
-import pytest
-
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 BGM_DIR = ASSETS / "audio" / "bgm"

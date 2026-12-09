@@ -13,7 +13,6 @@ Sections:
   5. the cash-timing claims and the pre-YPP zero
 """
 
-import json
 import math
 import os
 import re

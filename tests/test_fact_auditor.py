@@ -5,10 +5,6 @@ Golden fixtures cover currencies, percentages, ranks, dates, and ranges.
 
 from __future__ import annotations
 
-from datetime import date
-
-import pytest
-
 from factory.contracts.facts import DataBrief, FactRecord, Statistic
 from factory.script.fact_auditor import FactAuditor, audit_script
 

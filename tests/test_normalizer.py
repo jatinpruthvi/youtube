@@ -9,17 +9,14 @@ from __future__ import annotations
 import pathlib
 import sys
 
-import pytest
-
 sys.path.insert(0, "src")
 
 from factory.app.migrate import connect  # noqa: E402
 from factory.data.normalizer import (
-    DataNormalizer,
-    NormalizedObservation,
-    NormalizeResult,
     PPP_INDICATORS,
     REAL_INDICATORS,
+    DataNormalizer,
+    NormalizedObservation,
 )
 
 SCHEMA_PATH = pathlib.Path("data/schema.sql")

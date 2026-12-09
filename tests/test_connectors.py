@@ -7,7 +7,6 @@ Every connector test runs offline: record mode writes a cassette via
 
 from __future__ import annotations
 
-import json
 import pathlib
 
 import httpx
@@ -23,7 +22,6 @@ from factory.data.connectors.secondary import (
     UNDataConnector,
 )
 from factory.data.connectors.worldbank import WorldBankConnector
-
 
 ORIG_CASSETTE_DIR = None
 
@@ -100,7 +98,6 @@ def test_worldbank_fetch_indicator_paginates_and_returns_rows(
 def test_worldbank_replay_uses_cassette(tmp_path: pathlib.Path) -> None:
     _set_dir(tmp_path)
     try:
-        from factory.data.connectors.base import _request_key
 
         cassette = Cassette("worldbank", CassetteMode.REPLAY)
         cassette.write(

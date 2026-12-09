@@ -161,7 +161,9 @@ ck.ck("baseline 1,827 videos at $10.50, v=61", abs(LIB - 1827) < 1, str(LIB))
 
 pm_text = read("docs/PROFIT_MULTIPLIERS.md")
 pm = pm_text.split("\n")
-pm_row = lambda n: next(ln for ln in pm if ln.startswith(f"| **{n}** |"))
+def pm_row(n):
+    return next(ln for ln in pm if ln.startswith(f"| **{n}** |"))
+
 
 ctr = (AD15 * 0.20, AD20 * 0.20)  # +20% CTR = 20% of ad revenue/day
 ck.ck("PM3 CTR lo", f"${ctr[0]:,.0f}" in pm_row(3), f"{ctr[0]:.1f}")
@@ -185,7 +187,9 @@ ck.ck("PM4 shorts hi", f"${short[1]:.2f}" in pm_row(4), f"{short[1]}")
 tax = AD15 * 0.40 * 0.15  # withholding is on the AdSense line
 ck.ck("PM7 withholding", f"${tax:,.0f}" in pm_row(7), f"{tax:.1f}")
 
-memo_row = lambda key: next(ln for ln in lines if ln.startswith(key))
+def memo_row(key):
+    return next(ln for ln in lines if ln.startswith(key))
+
 thm = memo_row("| `THM-01` is worth")
 ck.ck("memo THM-01 lo", f"${ctr[0]:,.0f}" in thm, thm[:80])
 ck.ck("memo THM-01 hi", f"${ctr[1]:,.0f}" in thm, thm[:80])

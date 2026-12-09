@@ -24,6 +24,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from doccheck import ROOT, Checker
 
+
 def plant_cycle(d):
     """Close a real loop: take a child that already has a dependency and make
     its parent depend back on it. Planting the cycle on items[0] only worked

@@ -21,6 +21,8 @@ import yaml
 
 from factory.contracts.script import SceneGraph
 from factory.contracts.topic import TopicBrief
+
+
 class LLMClient(Protocol):
     """Injectable LLM client. Tests supply a mock; production uses the API."""
 

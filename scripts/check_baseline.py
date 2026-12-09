@@ -18,7 +18,6 @@ naming the instrument that retires it, if the pre-registered rules stop covering
 the two gates, and if any figure drifts from the recomputation.
 """
 import json
-import math
 import os
 import re
 import sys
@@ -233,7 +232,9 @@ def rule_cell(rid, idx):
 def rule(rid):
     return next(" ".join(r) for r in rule_rows if r[0].strip() == f"**{rid}**")
 
-c_of = lambda v: SUBS / (EPISODES * 30 * v)
+def c_of(v):
+    return SUBS / (EPISODES * 30 * v)
+
 ck.ck("YPP conversion identity c* = 1.111/v", abs(c_of(111) - 0.01) < 1e-4, f"{c_of(111):.4f}")
 ck.ck("at v=61 the gate needs 1.82%, not 1%", abs(c_of(61) - 0.0182) < 5e-4, f"{c_of(61):.4%}")
 ck.ck("R13 uses the identity, not a fixed 0.5%",

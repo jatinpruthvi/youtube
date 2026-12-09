@@ -16,12 +16,12 @@ from factory.render.thumbnails import (
     THUMBNAIL_H,
     THUMBNAIL_W,
     VARIANTS,
+    ThumbnailFactory,
     contrast_ratio,
     contrast_report,
     encode_png,
     relative_luminance,
     wcag_aa_pass,
-    ThumbnailFactory,
 )
 
 FACTS = {

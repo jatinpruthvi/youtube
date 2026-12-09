@@ -10,12 +10,10 @@ import json
 import pathlib
 import sys
 
-import pytest
-
 sys.path.insert(0, "src")
 
 from factory.app.migrate import connect  # noqa: E402
-from factory.data.mcp_server import get_indicator, rank_countries, get_series, search_datasets  # noqa: E402
+from factory.data.mcp_server import get_indicator, get_series, rank_countries, search_datasets  # noqa: E402
 
 SCHEMA_PATH = pathlib.Path("data/schema.sql")
 

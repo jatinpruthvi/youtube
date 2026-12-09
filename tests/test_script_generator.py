@@ -10,8 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from factory.contracts.topic import DemandEvidence, ScoreComponents, TopicBrief, WEIGHTS
-from factory.script.generator import LLMClient, ScriptGenerationError, ScriptGenerator
+from factory.contracts.topic import DemandEvidence, ScoreComponents, TopicBrief
+from factory.script.generator import ScriptGenerationError, ScriptGenerator
 
 
 class MockLLMClient:

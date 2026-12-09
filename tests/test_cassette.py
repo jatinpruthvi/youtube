@@ -18,14 +18,12 @@ import pytest
 
 from factory.data.connectors import base as base_mod
 from factory.data.connectors.base import (
-    BaseConnector,
     Cassette,
     CassetteMode,
     ConnectorError,
     _request_key,
 )
 from factory.data.connectors.worldbank import WorldBankConnector
-
 
 ORIG_CASSETTE_DIR = base_mod.CASSETTE_DIR
 
@@ -148,7 +146,7 @@ def test_replay_after_record_uses_cassette(tmp_path: pathlib.Path, monkeypatch: 
         transport = httpx.MockTransport(handler)
         conn = WorldBankConnector(mode=CassetteMode.RECORD)
         conn._client = httpx.Client(transport=transport)
-        rows = conn.fetch_indicator("SP.POP.TOTL", iso3="IND")
+        conn.fetch_indicator("SP.POP.TOTL", iso3="IND")
         conn.close()
 
         # Replay: same request, no network handler — must come from cassette

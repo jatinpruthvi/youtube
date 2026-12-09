@@ -17,13 +17,13 @@ from __future__ import annotations
 import hashlib
 import json
 import statistics
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 from typing import Any
 
 from factory.app.migrate import connect
-from factory.contracts.facts import DataBrief, FactRecord, Statistic
+from factory.contracts.facts import FactRecord, Statistic
 
 
 @dataclass

@@ -13,7 +13,6 @@ import pytest
 sys.path.insert(0, "src")
 
 from factory.app.migrate import connect  # noqa: E402
-from factory.contracts.facts import FactRecord  # noqa: E402
 from factory.data.analyzer import StatisticalAnalyzer, brief_to_json  # noqa: E402
 
 SCHEMA_PATH = pathlib.Path("data/schema.sql")
@@ -112,7 +111,6 @@ def test_top_bottom_n_are_correct(tmp_path: pathlib.Path) -> None:
     )
     # 2024 values: USA 70000, DEU 58000, FRA 52000, IND 9000, JPN 44000
     top_names = [s["name"] for s in result["statistics"] if s["name"].startswith("Top")]
-    bottom_names = [s["name"] for s in result["statistics"] if s["name"].startswith("Bottom")]
     assert "Top 1" in top_names[0] or "70000" in str([s["value"] for s in result["statistics"] if s["name"].startswith("Top")])
     top_values = sorted([s["value"] for s in result["statistics"] if s["name"].startswith("Top")], reverse=True)
     assert top_values[0] == 70000.0  # USA
