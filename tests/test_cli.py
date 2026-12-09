@@ -71,7 +71,15 @@ def test_render_episode_passes_every_gate_on_the_contract_fixtures(tmp_path: pat
     assert code == EXIT_OK, report
     assert report["ok"] is True
     stages = report["stages"]
-    assert set(stages) == {"fact_audit", "retention_pacing", "thumbnails", "policy_gate"}
+    assert set(stages) == {
+        "script",
+        "fact_audit",
+        "retention_pacing",
+        "thumbnails",
+        "policy_gate",
+    }
+    assert stages["script"]["word_count"] > 0
+    assert stages["script"]["model"]
     assert stages["fact_audit"]["ok"] is True
     assert stages["retention_pacing"]["passed"] is True
     assert stages["policy_gate"]["passed"] is True

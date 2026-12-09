@@ -79,7 +79,7 @@ See `blocker.md` for the full dependency matrix and sandbox limitations (Python 
 ## Recommended next steps (in order)
 
 1. **If cloud access becomes available:** start with INF-01 (Hetzner GPU worker), then REN-02 (parallel scene render workers).
-2. **If staying local-only:** the pipeline is feature-complete through SceneGraph + thumbnails + policy gate. `factory render-episode` now runs FactAuditor → RetentionLinter → ThumbnailFactory → PolicyGate over a recorded SceneGraph in one command; the script step still needs a paid model.
+2. **If staying local-only:** the pipeline is feature-complete through SceneGraph + thumbnails + policy gate. `factory render-episode` now runs ScriptGenerator (over a recorded model response) → FactAuditor → RetentionLinter → ThumbnailFactory → PolicyGate in one command; a live model still needs a key.
 
 ## Key files
 

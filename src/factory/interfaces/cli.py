@@ -20,14 +20,17 @@ from ..compliance.policy_gate import PolicyGate
 from ..config import ConfigError, load_settings
 from ..contracts.facts import DataBrief
 from ..contracts.render import RenderSpec
-from ..contracts.script import SceneGraph
+from ..contracts.topic import TopicBrief
 from ..credentials import CredentialDegraded, TokenStore
 from ..render.thumbnails import ThumbnailFactory
 from ..script.fact_auditor import FactAuditor
+from ..script.generator import ScriptGenerationError, ScriptGenerator
+from ..script.recorded import RecordedLLM
 from ..script.retention_linter import RetentionLinter
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 FIXTURE_CONTRACTS = REPO_ROOT / "tests" / "fixtures" / "contracts" / "valid"
+RECORDED_SCRIPT = REPO_ROOT / "tests" / "fixtures" / "recorded_script.json"
 
 EXIT_OK = 0
 EXIT_FAIL = 1
@@ -177,24 +180,54 @@ def store_verify(kind: str, sha256: str, env: dict[str, str] | None = None) -> t
     return (EXIT_OK if ok else EXIT_FAIL), {"ok": ok, "kind": kind, "sha256": sha256}
 
 
-def render_episode(
-    fixtures_dir: str | None = None, output_dir: str | None = None
-) -> tuple[int, dict[str, object]]:
-    """Local, offline episode pass: audit, pacing, thumbnails, policy gate.
+def _audit_narration(response: str, brief: DataBrief) -> tuple[bool, list[str]]:
+    """Fact-audit the spoken lines of a model response, not its JSON keys.
 
-    The script step needs a paid model, so this verb starts from a recorded
-    SceneGraph (the contract fixture by default) and runs every gate after it.
-    It stops before TTS and rendering: no MP4 exists without the GPU worker.
-    Writes ``episode_report.json`` next to the thumbnails and exits non-zero
-    when any gate fails.
+    The response also carries durations and a word count; those are not claims
+    a viewer hears, so only the narration goes through the gate.
+    """
+    payload = json.loads(response)
+    scenes = [scene for act in payload["scene_graph"]["acts"] for scene in act["scenes"]]
+    return FactAuditor(brief).audit_string("\n".join(scene["narration"] for scene in scenes))
+
+
+def render_episode(
+    fixtures_dir: str | None = None,
+    output_dir: str | None = None,
+    script_path: str | None = None,
+) -> tuple[int, dict[str, object]]:
+    """Local, offline episode pass: script, audit, pacing, thumbnails, gate.
+
+    The script step runs the real generator over a recorded model response, so
+    the chain from DataBrief to the policy gate is exercised without a key or a
+    network. It stops before TTS and rendering: no MP4 exists without the GPU
+    worker. Writes ``episode_report.json`` next to the thumbnails and exits
+    non-zero when any gate fails.
     """
     fixtures = Path(fixtures_dir) if fixtures_dir else FIXTURE_CONTRACTS
+    recorded = Path(script_path) if script_path else RECORDED_SCRIPT
     try:
+        topic = TopicBrief.model_validate(_read_fixture(fixtures, "TopicBrief"))
         brief = DataBrief.model_validate(_read_fixture(fixtures, "DataBrief"))
-        graph = SceneGraph.model_validate(_read_fixture(fixtures, "SceneGraph"))
         spec = RenderSpec.model_validate(_read_fixture(fixtures, "RenderSpec"))
     except (OSError, ValueError) as exc:
         return EXIT_CONFIG, {"ok": False, "problems": [f"{type(exc).__name__}: {exc}"]}
+
+    generator = ScriptGenerator(
+        RecordedLLM(recorded),
+        models_path=REPO_ROOT / "config" / "models.yaml",
+        prompts_dir=REPO_ROOT / "config" / "prompts",
+    )
+    try:
+        script = generator.generate_script(
+            topic,
+            brief.model_dump_json(),
+            fact_audit_fn=lambda text: _audit_narration(text, brief),
+        )
+    except (OSError, ValueError, KeyError, TypeError, ScriptGenerationError) as exc:
+        return EXIT_FAIL, {"ok": False, "problems": [f"script: {exc}"]}
+
+    graph = script.scene_graph
     try:
         graph.validate_against(brief)
     except ValueError as exc:
@@ -230,6 +263,14 @@ def render_episode(
         "episode_id": graph.episode_id,
         "output_dir": str(out),
         "stages": {
+            "script": {
+                "model": script.model_used,
+                "provider": script.provider_used,
+                "word_count": script.word_count,
+                "cost_usd": script.cost_usd,
+                "cache_hit": script.cache_hit,
+                "attempts": script.attempts,
+            },
             "fact_audit": {"ok": audit_ok, "failures": audit_failures},
             "retention_pacing": {
                 "score": pacing.score,
@@ -264,19 +305,18 @@ def main(argv: list[str] | None = None) -> int:
         return code
     if args[:1] == ["render-episode"]:
         rest = args[1:]
-        fixtures_dir = output_dir = None
-        for flag in ("--fixtures", "--out"):
+        values: dict[str, str] = {}
+        for flag in ("--fixtures", "--out", "--script"):
             if flag not in rest:
                 continue
             index = rest.index(flag)
             if index + 1 >= len(rest):
                 print(f"factory: {flag} needs a value", file=sys.stderr)
                 return EXIT_CONFIG
-            if flag == "--fixtures":
-                fixtures_dir = rest[index + 1]
-            else:
-                output_dir = rest[index + 1]
-        code, report = render_episode(fixtures_dir, output_dir)
+            values[flag] = rest[index + 1]
+        code, report = render_episode(
+            values.get("--fixtures"), values.get("--out"), values.get("--script")
+        )
         print(json.dumps(report, indent=2, sort_keys=True))
         return code
     if args[:1] == ["budget"]:

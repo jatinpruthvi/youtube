@@ -63,7 +63,8 @@ PYTHONPATH=src python -m factory doctor   # exit 2 + the name of every missing v
 PYTHONPATH=src python -m factory budget   # caps, today's spend, open holds
 PYTHONPATH=src python -m factory telemetry # today's costs by category
 PYTHONPATH=src python -m factory restore-smoke   # migrate, back up, delete, restore, verify (INF-07)
-PYTHONPATH=src python -m factory render-episode  # audit, pacing, thumbnails, policy gate (no MP4 yet)
+PYTHONPATH=src python -m factory render-episode  # script, audit, pacing, thumbnails, gate (no MP4 yet)
+PYTHONPATH=src python -m factory render-episode --script tests/fixtures/recorded_script.json
 python3 scripts/gen_contract_fixtures.py  # regenerate the golden fixtures
 python3 scripts/gen_audio_assets.py       # write the placeholder BGM/SFX WAVs (gitignored)
 python3 scripts/check_docs.py             # 18 documentation checks
