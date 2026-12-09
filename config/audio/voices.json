@@ -1,28 +1,41 @@
 {
-  "version": "1.0",
-  "note": "AUD-01. The narrator voice is locked. A production-ready engine refuses to run until the voice asset hash is pinned; a placeholder engine is labelled as such and is not used for a published episode.",
+  "version": "1.1",
+  "note": "AUD-01. The narrator voice is locked. A production-ready engine refuses to run until the voice asset hash is pinned; the CPU engine (Piper) pins the exact .onnx file. The Piper voice is trained on LibriTTS-R, which is CC BY 4.0: credit the dataset when an episode uses it.",
   "locked_voice": {
     "voice_id": "narrator-en-doc-01",
-    "engine": "melotts",
+    "engine": "piper",
     "licensed": true,
-    "asset_sha256": null
+    "asset_sha256": "10bb85e071d616fcf4071f369f1799d0491492ab3c5d552ec19fb548fac13195",
+    "model": "en_US-libritts_r-medium",
+    "speaker": 1,
+    "attribution": "Piper voice en_US-libritts_r-medium, trained on LibriTTS-R (CC BY 4.0)."
   },
   "engines": [
     {
+      "id": "piper",
+      "model": "en_US-libritts_r-medium",
+      "device": "cpu",
+      "production_ready": true,
+      "price_usd_per_1k_chars": 0.0
+    },
+    {
       "id": "melotts",
       "model": "MeloTTS-English",
+      "device": "gpu",
       "production_ready": false,
       "price_usd_per_1k_chars": 0.0
     },
     {
       "id": "kokoro",
       "model": "Kokoro-82M",
+      "device": "gpu",
       "production_ready": false,
       "price_usd_per_1k_chars": 0.0
     },
     {
       "id": "azure-neural",
       "model": "en-US-AndrewNeural",
+      "device": "cloud",
       "production_ready": true,
       "price_usd_per_1k_chars": 0.016
     }

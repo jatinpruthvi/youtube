@@ -52,22 +52,30 @@ src/factory/
 ├── app/backup.py   backup with manifest, restore verified against it
 ├── app/archive.py  archive sync with a SigV4 S3 client, and the 7-day scratch prune (INF-04, code only)
 ├── audio/lexicon.py pronunciation lexicon + SSML/pause preprocessor, 200+ terms (AUD-02)
-├── audio/tts.py     narration seam, locked voice, priced fallback, deterministic offline engine (AUD-01 partial)
+├── audio/tts.py     narration seam, locked voice, priced fallback, deterministic offline engine
+├── audio/piper.py   CPU Piper engine: real 48 kHz narration with a pinned model hash (AUD-01)
+├── audio/align.py   Whisper word times mapped onto the script words, on the CPU (AUD-03)
+├── audio/numbers.py spoken-number normaliser and the fact-ledger diff (AUD-06)
+├── audio/mix.py     FFmpeg mix, BGM ducking, SFX cues, -14 LUFS master (AUD-05)
 ├── app/warehouse.py fixture warehouse for the restore smoke test
 ├── data/schema.sql  production warehouse schema: 11 tables, WAL, FK, idempotent (DAT-01)
 └── data/            SQLite warehouse (production.db), schema.sql, episode artifacts
 └── interfaces/    `factory doctor`, `factory budget` — the checks a cron job runs
-tests/             313 test functions: fixtures, the dependency rule, the seven-day clock, the ledger, telemetry, the store, the warehouse schema, connectors, editorial queue, normalizer, miner, demand gate, analyzer, MCP server, topic scorer, lexicon, narration, archive
+tests/             358 test functions: fixtures, the dependency rule, the seven-day clock, the ledger, telemetry, the store, the warehouse schema, connectors, editorial queue, normalizer, miner, demand gate, analyzer, MCP server, topic scorer, lexicon, narration, Piper, alignment, numbers, mix, archive
 ```
 
 ```bash
-python -m pytest                          # the full suite (313 test functions)
+python -m pytest                          # the full suite (358 test functions)
 PYTHONPATH=src python -m factory doctor   # exit 2 + the name of every missing variable
 PYTHONPATH=src python -m factory budget   # caps, today's spend, open holds
 PYTHONPATH=src python -m factory telemetry # today's costs by category
 PYTHONPATH=src python -m factory restore-smoke   # migrate, back up, delete, restore, verify (INF-07)
 PYTHONPATH=src python -m factory render-episode  # script, audit, pacing, thumbnails, gate (no MP4 yet)
 PYTHONPATH=src python -m factory render-episode --script tests/fixtures/recorded_script.json
+PYTHONPATH=src python -m factory narrate         # one real 48 kHz WAV from one scene, on the CPU (AUD-01)
+PYTHONPATH=src python -m factory align --scene s01      # word timings for a scene WAV (AUD-03)
+PYTHONPATH=src python -m factory check-audio --scene s01 # ASR the scene, diff the numbers (AUD-06)
+PYTHONPATH=src python -m factory mix --out master.wav --narration s01.wav --bgm bgm.wav  # -14 LUFS (AUD-05)
 PYTHONPATH=src python -m factory archive-sync    # copy artifacts + snapshots to the archive (INF-04)
 PYTHONPATH=src python -m factory prune-scratch   # dry run; add --apply to delete old scratch (INF-04)
 python3 scripts/gen_contract_fixtures.py  # regenerate the golden fixtures

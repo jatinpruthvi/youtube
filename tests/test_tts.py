@@ -30,6 +30,7 @@ class FakeEngine:
     """Records that it was called, so a "no fallback" test can prove it was not."""
 
     production_ready = False
+    engine_version = "fake/1"
 
     def __init__(self, engine_id: str, fail: bool = False) -> None:
         self.engine_id = engine_id

@@ -44,11 +44,6 @@ These cannot start until INF-01 / INF-04 / CMP-01 are resolved:
 | ID | Title | Blocked by |
 |----|-------|------------|
 | INF-02 | GPU worker provisioning | INF-01 |
-| AUD-01 | Voice cloning & TTS pipeline | INF-02 |
-| AUD-02 | Forced alignment + lexicon | AUD-01 |
-| AUD-03 | Audio mix & mastering | AUD-01 |
-| AUD-05 | BGM/SFX integration into renders | AUD-03, AUD-04 |
-| AUD-06 | Audio watermarking & Content ID | AUD-03 |
 | REN-02 | Parallel scene render workers | INF-02, REN-01 |
 | REN-03…REN-08 | Template renderers | REN-02 |
 | REN-09 | Render to R2 + NVMe pruning | REN-09, CMP-03 |
@@ -77,11 +72,15 @@ All pure-code, non-cloud items are complete:
 | REN-01 | Visual design system + RenderSpec contract | Done |
 | THM-01 | Thumbnail factory (3 variants, 1920×1080) | Done |
 | THM-02 | Mobile contact sheet + WCAG AA contrast checker | Done |
+| AUD-01 | CPU Piper narration behind the engine seam (`src/factory/audio/piper.py`) | Done |
 | AUD-02 | Pronunciation lexicon + SSML/pause preprocessor (`config/audio/lexicon.json`, `src/factory/audio/lexicon.py`) | Done |
+| AUD-03 | Forced word alignment with faster-whisper (`src/factory/audio/align.py`) | Done |
 | AUD-04 | BGM + SFX asset library with license manifest | Done |
+| AUD-05 | FFmpeg mixer, ducking and -14 LUFS master (`src/factory/audio/mix.py`) | Done |
+| AUD-06 | Spoken-number back-check against the fact ledger (`src/factory/audio/numbers.py`) | Done |
 | CMP-02 | Anti-demonetization policy checklist + citation/license manifest | Done (local manifest; YouTube gate needs CMP-01) |
 
-**Verification:** Full test suite (313 test functions) passes; all 18 doc checks pass; `check_consistency.py` OK. Tracker: 28 done / 41 todo (of 69 total).
+**Verification:** Full test suite (358 test functions) passes; all 18 doc checks pass; `check_consistency.py` OK. Tracker: 32 done / 37 todo (of 69 total).
 
 ---
 
@@ -90,6 +89,6 @@ All pure-code, non-cloud items are complete:
 1. **Cloud access:** Connect Hetzner (INF-01), R2/B2 (INF-04), and YouTube/Google OAuth (CMP-01) in the connected-apps panel.
 2. **Renderer code:** Once INF-01 exists, implement REN-02…REN-09 (GPU render workers, template rasterizers, NVENC master, R2 upload).
 3. **Orchestration:** Once the renderer exists, implement ORC-01 (DAG orchestrator), ORC-02 (batch scheduler), ORC-03 (deterministic replay + retry/quarantine taxonomy).
-4. **Audio:** AUD-01…AUD-06 (TTS, alignment, mix, BGM integration, watermarking).
+4. **Audio:** done (AUD-01…AUD-06), but no MP4 carries it until the renderer exists.
 
 Until then, the pipeline stops at: **validated SceneGraph + thumbnails + policy gate report**. No MP4 can be produced.

@@ -1,0 +1,16 @@
+{
+  "note": "AUD-06 golden cases for the spoken-number normaliser. One value per case: a figure, a percent, a word run, or a signed number. The checker must read every one of them to the same value the ear would.",
+  "cases": [
+    {"text": "82,000", "value": 82000.0},
+    {"text": "$3.5", "value": 3.5},
+    {"text": "12%", "value": 12.0},
+    {"text": "-4.2", "value": -4.2},
+    {"text": "eighty-two thousand", "value": 82000.0},
+    {"text": "three point five", "value": 3.5},
+    {"text": "one point two billion", "value": 1200000000.0},
+    {"text": "one hundred and five", "value": 105.0},
+    {"text": "twenty five", "value": 25.0},
+    {"text": "minus four", "value": -4.0},
+    {"text": "a million", "value": 1000000.0}
+  ]
+}

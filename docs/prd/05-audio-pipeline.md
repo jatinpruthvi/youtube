@@ -1,37 +1,53 @@
 # PRD-05 — Voiceover, Alignment & Audio Mastering
 
 **Track:** T05 — Voiceover, Forced Alignment & Audio Mastering  
-**Status:** Blocked (requires GPU worker — INF-01)  
-**Dependencies:** INF-01 (GPU worker), AUD-04 (BGM/SFX library)  
-**Blocks:** AUD-05, AUD-06, REN-02 (future)
+**Status:** Done on the CPU. AUD-01, AUD-02, AUD-03, AUD-04, AUD-05 and AUD-06 are complete. The GPU TTS engines (MeloTTS, Kokoro) are not deployed and are not needed for the first episode.  
+**Dependencies:** AUD-04 (BGM/SFX library), `faster-whisper` and FFmpeg (both run on the CPU)  
+**Blocks:** REN-09 (the master muxer) and PUB-02 (SRT timings)
 
 ---
 
 ## 1. Overview
 
-Zero-marginal-cost audio pipeline: GPU TTS, forced word alignment, audio mastering with BGM ducking and SFX sync. All audio mastered to -14 LUFS broadcast standard.
+Zero-marginal-cost audio pipeline: CPU TTS, forced word alignment, an audio-fact gate, and mastering with BGM ducking and SFX sync. All audio is mastered to the -14 LUFS broadcast standard.
 
 ---
 
 ## 2. Requirements
 
-### TTS (AUD-01)
-- GPU TTS engine: MeloTTS / Kokoro-82M
+### TTS (AUD-01 — Done)
+- CPU engine: Piper, `en_US-libritts_r-medium`, speaker 1 (LibriTTS-R, CC BY 4.0)
+- GPU TTS engine: MeloTTS / Kokoro-82M (not deployed)
 - Azure TTS fallback
-- Pinned voice ID for determinism
-- 48 kHz sample rate
+- Pinned voice ID and pinned model hash for determinism
+- 48 kHz sample rate, resampled from the model's 22.05 kHz
+- `factory narrate` writes one real 48 kHz WAV from one scene
 
-### Lexicon & Alignment (AUD-02)
+### Lexicon & Alignment (AUD-02, AUD-03 — Done)
 - Pronunciation lexicon for economic terms, country names, acronyms
-- WhisperX word-level timestamps
+- `faster-whisper` word timestamps on the CPU (`tiny.en` by default)
+- ASR words are matched to the script words with a longest common subsequence
+- Numbers compare as values, so `82,000` matches "eighty-two thousand"
+- Unmatched words take the gap between their matched neighbours
+- Below 55% word coverage the aligner raises: a guess is not a timing
 - WordTiming: word, start_ms, end_ms (non-overlapping, ordered)
+- `factory align` writes `alignment/<scene>.json`
 
-### Audio Mastering (AUD-03)
+### Spoken-number gate (AUD-06 — Done)
+- The scene audio is transcribed by the same ASR model
+- Every number on both sides is normalised to a value
+- A number spoken and not heard fails; a number heard and not written fails
+- A spoken number outside 5% of a scene fact fails
+- `factory check-audio` writes `audio_check/<scene>.json`
+- Golden fixture for the normaliser: `tests/fixtures/audio/numbers.json`
+
+### Audio Mastering (AUD-05 — Done)
 - Integrated loudness: -14 LUFS ± 0.1
 - True peak ceiling: -1.0 dBTP
-- BGM ducking under narration
+- BGM ducking under narration (`sidechaincompress`)
 - SFX sync to word timings
-- SceneAudio: scene_id, wav_sha256, sample_rate, words[]
+- Measured gain pass, then a verify pass on the written file; six passes maximum
+- `factory mix` writes `master.wav` and `mix_report.json`
 
 ### Audio Library (AUD-04 — Done)
 - 6 loopable BGM tracks in `assets/audio/bgm/`
@@ -59,20 +75,21 @@ AudioSpec:
 
 ## 4. Blockers
 
-- **AUD-01 requires GPU worker (INF-01)** — not available
-- **AUD-02 depends on AUD-01** — forced alignment
-- **AUD-03 depends on AUD-01** — mixing and mastering
-- **AUD-05 depends on AUD-03 + AUD-04** — BGM integration into renders
-- **AUD-06 depends on AUD-03** — audio watermarking
+- **GPU TTS engines** (MeloTTS, Kokoro) need the GPU worker (INF-01). The CPU path does not.
+- **The Piper voice model is not in the repo** — 79 MB; download it to `data/models/piper/`.
+- **The ASR model is not in the repo** — `tiny.en` sits in `data/models/asr/` after the first run.
+- **FFmpeg** is bundled by `imageio-ffmpeg` when no system binary exists.
 
 ---
 
 ## 5. Acceptance Criteria
 
-- [ ] GPU TTS generates 48 kHz WAV with pinned voice
-- [ ] WhisperX produces word-level timestamps
-- [ ] Loudness: -14 LUFS ± 0.1, true peak ≤ -1.0 dBTP
-- [ ] BGM ducks under narration
-- [ ] SFX synced to word timings
-- [ ] 6 BGM tracks + 15 SFX with commercial licenses
-- [ ] AudioSpec validates non-overlapping, ordered word timings
+- [x] TTS generates 48 kHz WAV with a pinned voice (Piper, CPU)
+- [ ] GPU TTS runs the MeloTTS / Kokoro engines
+- [x] WhisperX-class word-level timestamps (faster-whisper, CPU)
+- [x] Loudness: -14 LUFS ± 0.1, true peak ≤ -1.0 dBTP
+- [x] BGM ducks under narration
+- [x] SFX synced to word timings
+- [x] 6 BGM tracks + 15 SFX with commercial licenses
+- [x] AudioSpec validates non-overlapping, ordered word timings
+- [x] Every spoken number is diffed against the scene facts before render

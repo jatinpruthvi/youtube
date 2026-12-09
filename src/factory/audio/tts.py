@@ -61,12 +61,16 @@ class Synthesis:
     sample_rate: int
     duration_s: float
     words: tuple[WordTiming, ...]
+    runtime_s: float = 0.0
 
 
 @runtime_checkable
 class NarrationEngine(Protocol):
     engine_id: str
     production_ready: bool
+
+    @property
+    def engine_version(self) -> str: ...
 
     def synthesize(self, text: str, out_path: Path) -> Synthesis: ...
 
@@ -118,6 +122,8 @@ class Voice:
     engine: str
     licensed: bool = False
     asset_sha256: str | None = None
+    speaker: int = 1
+    attribution: str = ""
 
     @classmethod
     def from_config(cls, path: Path | str | None = None) -> "Voice":
@@ -132,6 +138,8 @@ class Voice:
             engine=str(locked["engine"]),
             licensed=bool(locked.get("licensed", False)),
             asset_sha256=locked.get("asset_sha256"),
+            speaker=int(locked.get("speaker", 1)),
+            attribution=str(locked.get("attribution", "")),
         )
 
     def require(self, engine: NarrationEngine) -> None:
@@ -187,6 +195,7 @@ class Narration:
     words: tuple[WordTiming, ...]
     engine_id: str
     fallback_from: str | None = None
+    runtime_s: float = 0.0
 
 
 class TTSRouter:
@@ -250,6 +259,7 @@ class TTSRouter:
                 words=produced.words,
                 engine_id=engine.engine_id,
                 fallback_from=self._engines[0].engine_id if index > 0 else None,
+                runtime_s=produced.runtime_s,
             )
         raise TTSError("every narration engine failed: " + "; ".join(failures))
 

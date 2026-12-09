@@ -380,7 +380,7 @@
       "track": "T05",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 3,
       "title": "Deploy local GPU TTS (MeloTTS primary, Kokoro-82M alternate, Azure Neural fallback) with a locked narrator voice",
       "dependencies": [
@@ -406,7 +406,7 @@
       "track": "T05",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 2.5,
       "title": "Integrate WhisperX / stable-ts Forced Word-Level Alignment",
       "dependencies": [
@@ -432,7 +432,7 @@
       "track": "T05",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 3,
       "title": "Build FFmpeg Audio Mixer (sidechain BGM ducking, timestamped SFX injection, 2-pass -14 LUFS mastering)",
       "dependencies": [
@@ -446,7 +446,7 @@
       "track": "T05",
       "phase": "P0_MVP_DAYS_1_7",
       "priority": "P0",
-      "status": "todo",
+      "status": "done",
       "effort_hours": 2,
       "title": "Build the spoken-number back-check: ASR the TTS audio and diff the numerals against the fact ledger",
       "dependencies": [

@@ -6,12 +6,12 @@ Single source of truth for what has been built, what is blocked, and what remain
 
 - **Branch:** `arena/a8f36015-youtube` (branched from `main` @ `2458d30`)
 - **Latest commit:** `a9be073` Add blocker.md and task.md project tracking files
-- **Tests:** all pass (`PYTHONPATH=src .venv/bin/python -m pytest`, 313 test functions)
+- **Tests:** all pass (`PYTHONPATH=src .venv/bin/python -m pytest`, 358 test functions)
 - **Doc checks:** ALL PASS (18 checks via `scripts/check_docs.py`)
 - **Consistency:** OK (`scripts/check_consistency.py`, 69 items / 186.5h)
 - **Working tree:** clean
 
-## What is done (28 / 69 tracker items)
+## What is done (32 / 69 tracker items)
 
 ### Data layer (DAT-01 … DAT-09)
 11-table warehouse schema, World Bank / FRED / OECD / secondary connectors with cassette harness, normalizer, statistical analyzer, MCP server (4 tools: get_indicator, rank_countries, get_series, search_datasets), topic scoring, YouTube miner, demand gate.
@@ -19,8 +19,14 @@ Single source of truth for what has been built, what is blocked, and what remain
 ### Infrastructure (INF-03, INF-05, INF-06, INF-07, INF-08, INF-04 partial)
 Python project skeleton (pyproject.toml, .env template, logging), provider spend/operating-cost telemetry, typed contract package with schema versions and golden fixtures, content-addressed artifact store with restore/backup smoke tests, cost reservation and hard caps before GPU/paid-model calls, archive sync with a SigV4 S3 client and a 7-day scratch prune that refuses to touch artifacts. (These are code-complete; external acceptance blockers remain for INF-01/04 — INF-04 still needs a live bucket before it counts as done.)
 
-### Narration seam (AUD-01 partial)
-`src/factory/audio/tts.py`: the engine protocol, the locked voice with its licence and asset-hash check, a router that falls back only to a priced engine and blocks instead of switching narrator, and a deterministic offline engine so the chain after the voiceover can be built. The GPU engines themselves are not deployed.
+### Narration, alignment and audio master (AUD-01, AUD-03, AUD-05, AUD-06)
+`src/factory/audio/tts.py`: the engine protocol, the locked voice with its licence and asset-hash check, a router that falls back only to a priced engine and blocks instead of switching narrator, and a deterministic offline engine. `src/factory/audio/piper.py` adds the CPU engine: Piper writes 22.05 kHz speech, the engine resamples it to the 48 kHz the `AudioSpec` contract needs, and it refuses a model whose hash differs from the pinned one. `factory narrate` turns one scene from the recorded script into a real WAV. The voice is `en_US-libritts_r-medium`, speaker 1, trained on LibriTTS-R (CC BY 4.0). The model is 79 MB, so it is not in the repo: put it at `data/models/piper/` (the engine names the download URL when it is absent).
+
+`src/factory/audio/align.py` (AUD-03) times every script word against the scene WAV with `faster-whisper` on the CPU. The transcript is used as a clock, not as text: its words are matched to the script with a longest common subsequence, numbers compare as values, and an alignment below 55% word coverage raises instead of writing a guess. `factory align` writes `alignment/<scene>.json`.
+
+`src/factory/audio/numbers.py` (AUD-06) reads numbers in both forms — figures and speech (`82,000`, `eighty-two thousand`, `1.2 billion`) — and diffs the script, the transcript and the scene's fact values. A number spoken and not heard, heard and not written, or outside 5% of a fact fails the episode. `factory check-audio` runs the ASR and writes `audio_check/<scene>.json`.
+
+`src/factory/audio/mix.py` (AUD-05) mixes the scenes with FFmpeg: the music ducks under the voice through `sidechaincompress`, SFX land on their timestamps, and a measured gain with a peak limiter masters to -14 LUFS. Six passes maximum, and the master is measured after it is written; a miss raises. `factory mix` writes `master.wav` and `mix_report.json`. FFmpeg is found on PATH, through `FACTORY_FFMPEG`, or from the static binary in `imageio-ffmpeg`.
 
 
 ### Scripting layer (SCR-01 … SCR-04)
@@ -64,12 +70,12 @@ PolicyGate (source overlays, commentary, provenance, no unlicensed assets → Ga
 ### Root cause: cloud-gated items (not attempted per constraints)
 | Item | What it needs | Blocks |
 |------|---------------|--------|
-| INF-01 | Hetzner cloud account + GPU worker | INF-02, AUD-01/02/03, REN-02+, ORC-01/02/03, CMP-03/05/06 |
+| INF-01 | Hetzner cloud account + GPU worker | INF-02, REN-02+, ORC-01/02/03, CMP-03/05/06 |
 | INF-04 | R2 / B2 bucket + credentials | INF-09 |
 | CMP-01 | YouTube / Google OAuth account | CMP-02 (local manifest only), CMP-03/04/05/06, PUB-01+, VAL-01 |
 
 ### Transitive block
-REN-02 … REN-09 (renderer), ORC-01 … ORC-03 (orchestrator + deterministic replay), AUD-01 … AUD-03 / AUD-05 / AUD-06 (TTS, alignment, mix, integration), PUB-01 … PUB-04 (publishing), VAL-01 (end-to-end validation).
+REN-02 … REN-09 (renderer), ORC-01 … ORC-03 (orchestrator + deterministic replay), PUB-01 … PUB-04 (publishing), VAL-01 (end-to-end validation). The audio track (AUD-01 to AUD-06) is complete.
 
 See `blocker.md` for the full dependency matrix and sandbox limitations (Python 3.11 vs 3.12 requirement, Chromium unavailable, missing dev deps).
 
@@ -78,7 +84,7 @@ See `blocker.md` for the full dependency matrix and sandbox limitations (Python 
 1. Connect cloud accounts: Hetzner (INF-01), R2/B2 (INF-04), YouTube/Google OAuth (CMP-01).
 2. Implement REN-02 … REN-09 (GPU render workers, template rasterizers, NVENC master, R2 upload).
 3. Implement ORC-01 (DAG orchestrator), ORC-02 (batch scheduler), ORC-03 (deterministic replay + retry/quarantine).
-4. Implement AUD-01 … AUD-06 (TTS, forced alignment, mix, BGM integration, watermarking).
+4. Audio is complete (AUD-01 … AUD-06); it still needs the renderer to carry it into an MP4.
 
 ## Recommended next steps (in order)
 

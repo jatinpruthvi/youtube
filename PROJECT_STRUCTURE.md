@@ -30,7 +30,7 @@ youtube/                          # Project root (git repository)
 │   ├── ...                       # Other docs at root (COST_REVIEW.md, EARNINGS_MODEL.md, etc.)
 │   └── TRACKER.md                # Generated from tracker/items.json
 ├── src/factory/                  # Python source code (main package)
-├── tests/                        # Test suite (313 test functions)
+├── tests/                        # Test suite (358 test functions)
 ├── config/                       # Configuration (models.yaml, prompts, style guide)
 ├── assets/                       # Static assets (audio, flags, fonts, geo, licenses)
 ├── data/                         # Data schema (schema.sql)
@@ -135,6 +135,7 @@ tests/
 │       ├── valid/         # Valid JSON fixtures for all 11 contracts
 │       └── invalid/       # Invalid fixtures with expected error messages
 │       └── index.json     # Expected error descriptions per contract
+├── test_align.py              # AUD-03 forced word alignment
 ├── test_analyzer.py           # DAT-07 statistical analyzer
 ├── test_audio_assets.py       # AUD-04 BGM/SFX library
 ├── test_budget.py             # Budget tracking
@@ -148,7 +149,9 @@ tests/
 ├── test_fact_auditor.py       # SCR-03 fact-audit gate
 ├── test_logs.py               # Logging
 ├── test_mcp_server.py         # DAT-08 MCP server
+├── test_mix.py                # AUD-05 mixer and -14 LUFS mastering
 ├── test_normalizer.py         # DAT-06 normalizer
+├── test_numbers.py            # AUD-06 spoken-number gate
 ├── test_policy_gate.py        # CMP-02 compliance gate
 ├── test_ren01.py              # REN-01 design system
 ├── test_retention_linter.py   # SCR-04 pacing linter
